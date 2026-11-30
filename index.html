@@ -295,6 +295,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .br-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
 .br-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
 .br-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the bottom melts into the colour the About section starts with, so there is no hard line between them */
+.br::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(42,21,80,0),#2A1550)}
 .br-box{position:absolute;left:50%;top:max(0px,calc((100svh - 1080 * var(--u)) / 2));bottom:0;width:calc(1920 * var(--u));transform:translateX(-50%)}
 .br-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none;z-index:0}
 .bwall{position:absolute;left:0;right:0;top:calc(290 * var(--u));bottom:0;z-index:1;
@@ -305,6 +307,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .btrack{display:flex;flex-direction:column;gap:calc(32.5 * var(--u));will-change:transform}
 .bcard{position:relative;flex:none;margin:0;width:calc(304.1 * var(--u));height:calc(447.5 * var(--u));border-radius:calc(46 * var(--u));overflow:hidden;background:rgba(29,2,95,.35);
   box-shadow:inset 0 0 0 max(1px,calc(1.3 * var(--u))) rgba(245,189,255,.85);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
+.bcard .bfill{position:absolute;inset:-12%;background:center/cover no-repeat;filter:blur(18px) saturate(1.1) brightness(.8)}
+.bcard img{position:relative;object-fit:contain!important}
 .bcard img,.bcard video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .bcard::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 max(1px,calc(1.3 * var(--u))) rgba(245,189,255,.85);pointer-events:none;z-index:1}
 .bvid{cursor:pointer;background:#120a22}
@@ -921,7 +925,9 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
       vids.push(v);
     } else {
       const im = new Image(); im.src = `assets/branding/${k.includes('.') ? k : k + '.jpg'}`; im.alt = dup ? '' : (ALT[k] || 'עבודת מיתוג'); im.decoding = 'async'; if (dup) fig.setAttribute('aria-hidden', 'true');
-      fig.appendChild(im);
+      // the whole piece always shows: it sits inside the frame uncropped, on a soft blurred copy of itself
+      const bg = document.createElement('span'); bg.className = 'bfill'; bg.style.backgroundImage = `url("${im.src}")`; bg.setAttribute('aria-hidden', 'true');
+      fig.append(bg, im);
     }
     return fig;
   };
