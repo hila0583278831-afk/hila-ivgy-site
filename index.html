@@ -451,14 +451,14 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .site-head.on-light .brand img{filter:brightness(0) saturate(100%) invert(8%) sepia(20%) saturate(2000%) hue-rotate(240deg)}
 
 /* ---------- PROCESS: pinned horizontal journey through five hero-shapes ---------- */
-.process{position:relative;background:#160D2A;color:#fff;font-family:'Lia Element',sans-serif;font-weight:600}
-.proc-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:clamp(70px,9vh,110px);
-  background:radial-gradient(55% 45% at 50% 60%,rgba(108,72,236,.28),transparent 72%),linear-gradient(180deg,#160D2A,#1B0F33 60%,#22123F)}
-/* faint hero grid behind (10 columns, like the hero) */
-.proc-stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background:repeating-linear-gradient(90deg,rgba(120,100,255,.14) 0 1.5px,transparent 1.5px 10%)}
-.proc-head{position:relative;width:98vw;margin:0 auto clamp(30px,6vh,80px);text-align:right}
-.proc-big{display:block;width:100%;height:auto;max-height:40vh}
+/* colours, titles and numbers after the InDesign page "התהליך" (FAST TRACK / התהליך, pink numbers, lilac frames on the live net) */
+.process{position:relative;background:#1D025F;color:#fff;font-family:'Lia Element',sans-serif;font-weight:600}
+.proc-stage{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;padding-top:clamp(70px,9vh,110px);isolation:isolate}
+.proc-bg{position:absolute;inset:-2%;z-index:-1;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+.proc-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
+.proc-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.proc-head{position:relative;width:min(100vw,calc(100vh * 1920 / 1080));margin:0 auto clamp(10px,3vh,40px)}
+.proc-title{display:block;width:100%;height:auto;max-height:30vh;overflow:visible}
 .proc-kick{margin:0 0 10px;font-size:clamp(13px,1vw,17px);letter-spacing:.32em;color:#D9B8FF}
 .proc-kick::after{content:"";display:inline-block;width:clamp(26px,3vw,48px);height:1px;background:#FF00FF;vertical-align:middle;margin-left:14px}
 .proc-head h2{margin:0;font-size:clamp(46px,min(6.6vw,11vh),128px);line-height:1;letter-spacing:-.015em}
@@ -466,36 +466,28 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .proc-track{position:relative;display:flex;align-items:center;gap:clamp(24px,3vw,56px);padding:0 calc(50vw - min(17vw,310px));width:max-content;align-self:flex-end;will-change:transform}
 /* each step = one hero grid cell: the square cell frame + a leaf-family shape inside it, in the hero's exact proportions
    (cell 322 x 289.8, arc radius 137 → 42.5% of the width / 47.3% of the height) */
-.pcell{--w:min(30vw,48vh,540px);position:relative;flex:none;width:var(--w);aspect-ratio:322/289.8;
+.pcell{--w:min(30vw,52vh,540px);position:relative;flex:none;width:var(--w);aspect-ratio:532.8/447.5;
   opacity:.45;transform:scale(.9);transition:opacity .6s,transform .8s cubic-bezier(.2,.7,.2,1)}
 .pcell.on{opacity:1;transform:none}
+/* the design's frame: square top-right, rounded top-left (88), bottom-left (98) and a big bottom-right (134), on a 532.8 × 447.5 frame.
+   Odd steps are thin lilac outlines on glass, even steps are filled lilac with dark text (as on the page) */
 .pstep{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;
   padding:clamp(18px,2.2vw,40px) clamp(22px,2.6vw,48px);
-  background:linear-gradient(150deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 60%,rgba(255,0,255,.06));
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .6s}
-.pstep::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.6px;pointer-events:none;z-index:2;
-  background:linear-gradient(90deg,#3A46EC,#4A43EA 50%,#8E4CF2);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.pcell.on .pstep{background:linear-gradient(150deg,rgba(142,76,242,.55),rgba(82,39,255,.35) 55%,rgba(255,0,255,.30))}
-/* five different shapes, all built only from the hero's arcs */
-.sh1{border-radius:0 42.5% 0 42.5% / 0 47.3% 0 47.3%}              /* the hero leaf: top-right + bottom-left */
-.sh2{border-radius:42.5% 0 42.5% 0 / 47.3% 0 47.3% 0}              /* mirrored leaf: top-left + bottom-right */
-.sh3{border-radius:0 42.5% 0 0 / 0 47.3% 0 0}                      /* one arc: top-right */
-.sh4{border-radius:0 0 0 42.5% / 0 0 0 47.3%}                      /* one arc: bottom-left */
-.sh5{border-radius:42.5% / 47.3%}                                  /* all four arcs: lift-off */
+  border-radius:16.5% 0 25.1% 18.4% / 19.7% 0 29.9% 21.9%;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1.3px rgba(237,197,223,.85);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .6s,box-shadow .6s}
+.pcell:nth-child(even) .pstep{background:#EDC5DF;box-shadow:none}
+.pcell:nth-child(even) .pbody h3{color:#3A0A78}
+.pcell:nth-child(even) .pbody p{color:#2A0563}
+.pcell.on:nth-child(odd) .pstep{background:rgba(237,197,223,.12);box-shadow:inset 0 0 0 1.6px #EDC5DF}
+.pcell.on:nth-child(even) .pstep{background:#F3D3E8;box-shadow:0 30px 70px -30px rgba(245,145,243,.6)}
 /* the 3D object (from the earlier site) floats in the upper part of the shape */
 .p3d{position:absolute;left:0;right:0;top:0;height:64%;z-index:1}
 .p3d canvas{display:block;width:100%;height:100%}
-/* big outlined numbers on the shape's top corner (half outside) – never behind the 3D object */
-.pnum{position:absolute;z-index:3;top:-.42em;left:-.06em;font-size:min(15vw,30vh,280px);line-height:1;letter-spacing:-.03em;pointer-events:none;
-  color:transparent;-webkit-text-fill-color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.9);
-  filter:drop-shadow(0 0 14px rgba(180,107,255,.45));transition:-webkit-text-stroke-color .5s}
-.pcell.on .pnum{-webkit-text-stroke-color:#FF9FFC}
-
-.sh5 .pbody{text-align:center;padding:0 10% 6%}
-/* keep the text clear of a rounded bottom corner */
-.sh1 .pbody,.sh4 .pbody{padding-left:24%}
-.sh2 .pbody{padding-right:22%}
+/* big solid pink numbers on the frame's top-right corner, rising out of it (306 on a 447.5-high frame) */
+.pnum{position:absolute;z-index:3;top:calc(var(--w) * -.125);right:3.7%;font-size:calc(var(--w) * .575);line-height:1;letter-spacing:-.05em;pointer-events:none;color:#F591F3}
+/* keep the text clear of the big rounded bottom-right corner */
+.pbody{padding-right:14%}
 .pbody{position:relative;z-index:2}
 .pbody h3{margin:0 0 .3em;font-size:clamp(22px,2vw,40px);line-height:1.05}
 .pbody p{margin:0;font-size:clamp(14px,1.08vw,19px);line-height:1.4;color:rgba(255,255,255,.9);font-weight:600}
@@ -504,7 +496,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 @media (max-width:860px){
   .proc-stage{position:relative;height:auto;padding:70px 0}
   .proc-track{flex-direction:column;width:auto;padding:0 6vw}
-  .pcell{--w:88vw;opacity:1;transform:none}
+  .pcell{--w:88vw;opacity:1;transform:none;margin-top:16vw}
   .proc-bar{display:none}
 }
 
@@ -516,7 +508,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .ab-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
 .ab-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the bottom melts into the process section's colour instead of ending in a line */
-.about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,18vh,220px);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(22,13,42,0),#160D2A)}
+.about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,18vh,220px);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(18,2,44,0),#12022C)}
 .ab-box{position:relative;z-index:1;width:calc(1920 * var(--u));min-height:calc(1080 * var(--u));margin:0 auto}
 .ab-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none}
 /* cartoon avatar standing in the design's figure frame */
@@ -998,20 +990,13 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
 
 <section class="process" id="process" aria-labelledby="procTitle">
   <div class="proc-stage">
+    <div class="proc-bg" id="procBg" aria-hidden="true"></div>
     <div class="proc-head" dir="rtl">
-      <h2 class="sr" id="procTitle">המסלול המהיר לאתר שממיר</h2>
-      <!-- giant English line in the ABOUT treatment: Lia Element, white fading down, stretched to the full width -->
-      <svg class="proc-big" viewBox="0 0 2576 470" aria-hidden="true">
-        <defs><linearGradient id="procBigFade" x1="0" y1="60" x2="0" y2="400" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".25"/></linearGradient></defs>
-        <text x="1288" y="440" text-anchor="middle" font-family="Lia Element, sans-serif" font-weight="600" font-size="560" fill="url(#procBigFade)">FAST TRACK</text>
+      <h2 class="sr" id="procTitle">התהליך – המסלול המהיר לאתר שממיר</h2>
+      <svg class="proc-title" viewBox="0 120 1920 275" aria-hidden="true" font-family="Lia Element, sans-serif" font-weight="600">
+        <text x="56" y="332" font-size="257.54" letter-spacing="-12.9" fill="#EDC5DF" fill-opacity=".12" direction="ltr">FAST TRACK</text>
+        <text x="1881.8" y="372.1" font-size="270.08" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">התהליך</text>
       </svg>
-      <script>
-      /* FAST TRACK in Lia Element at its natural proportions (no stretching): the viewBox hugs the word, so it fills the width */
-      (() => { const s = document.currentScript.previousElementSibling, tx = s.querySelector('text');
-        const fit = () => { try { const b = tx.getBBox(); if (b.width) s.setAttribute('viewBox', `${b.x.toFixed(1)} ${(b.y + b.height * .1).toFixed(1)} ${b.width.toFixed(1)} ${(b.height * .86).toFixed(1)}`); } catch (_) {} };
-        fit(); document.fonts && document.fonts.ready.then(fit); })();
-      </script>
     </div>
     <div class="proc-track" id="procTrack" dir="rtl">
       <article class="pcell sh1c"><span class="pnum" aria-hidden="true">1</span><div class="pstep sh1">
@@ -1063,6 +1048,14 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
   addEventListener('resize', () => { size(); move(); });
   addEventListener('scroll', move, { passive: true });
   document.fonts && document.fonts.ready.then(() => { size(); move(); });
+  // the live net rising from the bottom, like the other sections
+  if (window.HiMesh) {
+    const draw = window.HiMesh(document.getElementById('procBg')), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false, mx = 0, my = 0, tx = 0, ty = 0;
+    const loop = now => { mx += (tx - mx) * .05; my += (ty - my) * .05; draw(still ? 0 : now, mx, my); if (seen && !still) requestAnimationFrame(loop); };
+    sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
+    new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe(sec);
+  }
 })();
 </script>
 
