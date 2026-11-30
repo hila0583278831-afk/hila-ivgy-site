@@ -425,26 +425,41 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .pg-btn{padding:12px 22px;border-radius:999px;background:#fff;color:#2A1460;text-decoration:none;font-size:16px}
 .pg-btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .pg-btn[hidden]{display:none}
-.pg-lb-x{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:26px;line-height:1;color:#fff;background:rgba(14,10,24,.7)}/* ---------- TESTIMONIALS: white section, giant word, a purple grid of shapes with a reaction inside each ---------- */
-.tst{position:relative;overflow:hidden;color:#0E0A18;font-family:'Lia Element',sans-serif;font-weight:600;padding:clamp(200px,32vh,340px) 0 clamp(80px,10vw,160px);background:#fff}
-/* transition: the deep purple of the process section melts into white */
-.tst-fade{position:absolute;left:0;right:0;top:0;height:clamp(260px,42vh,460px);pointer-events:none;
-  background:linear-gradient(180deg,#22123F 0%,#3A2373 22%,#7A5BC9 48%,rgba(225,215,255,.6) 74%,rgba(255,255,255,0) 100%)}
-.tst-big,.tst-grid{position:relative;z-index:2}
-.tst-big{display:block;width:94%;height:auto;margin:0 auto clamp(30px,4vw,64px)}
-/* the grid: square-ish cells, each a thin outline + a shape whose corners follow the design's pattern */
-.tst-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:min(1700px,96vw);margin:0 auto;gap:0}
-.tcell{position:relative;aspect-ratio:395/370;box-sizing:border-box;margin:0 -.75px -.75px 0}
-.tshape{position:absolute;inset:0;box-sizing:border-box;border:1.5px solid #6A4BEA;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:12% 14%;text-align:center;transition:background-color .9s cubic-bezier(.65,0,.35,1),border-color .4s,border-radius .9s cubic-bezier(.65,0,.35,1)}
-.tcell:hover .tshape{border-color:#B046F2}
-.tc-mark{display:block;font-size:clamp(40px,3.2vw,62px);line-height:.6;height:.42em;margin-bottom:.35em;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.tshape .tc-name{display:block;margin:0 0 .35em;font-style:normal;font-family:'Lia Element',sans-serif;font-weight:600;font-size:clamp(14px,1.05vw,19px);color:#6A4BEA;letter-spacing:.01em}
-.tshape blockquote{margin:0;font-size:clamp(16px,1.32vw,24px);line-height:1.38;color:#1D1530}
-@media (max-width:900px){.tst-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:600px){.tst-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tshape{padding:12% 11%}.tshape .tc-name{display:block;margin:0 0 .35em;font-style:normal;font-family:'Lia Element',sans-serif;font-weight:600;font-size:clamp(14px,1.05vw,19px);color:#6A4BEA;letter-spacing:.01em}
-.tshape blockquote{font-size:13.5px}}
+.pg-lb-x{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:26px;line-height:1;color:#fff;background:rgba(14,10,24,.7)}/* ---------- COMMENTS – after the InDesign page "תגובות" (1920 × 1080): the live net, faint "Selected / Comments", pink "תגובות",
+   and rows of 445 × 139 speech bubbles in white / lilac / pink (r 70, some with a square corner) that drift sideways ---------- */
+.tst{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;overflow:hidden;isolation:isolate;color:#1D1530;background:#1D025F;
+  min-height:max(100svh,calc(1080 * var(--u)));font-family:'Lia Element',sans-serif;font-weight:600}
+.tst-bg{position:absolute;inset:-2%;z-index:-1;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+.tst-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
+.tst-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the bottom melts into the page colour under it (the contact section) */
+.tst::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14%;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(11,6,20,0),#0B0614)}
+/* the top picks up the dark bottom of the Process net */
+.tst::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12022C,rgba(18,2,44,0))}
+.tst-box{position:relative;width:calc(1920 * var(--u));height:calc(1080 * var(--u));margin:0 auto}
+.tst-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.tst-rows{position:absolute;left:0;right:0;top:calc(464 * var(--u));display:flex;flex-direction:column;gap:calc(21.4 * var(--u));
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tst-row{display:flex;gap:calc(27.6 * var(--u));width:max-content;will-change:transform}
+.tb{flex:none;box-sizing:border-box;width:calc(445.4 * var(--u));min-height:calc(139.4 * var(--u));margin:0;padding:calc(18 * var(--u)) calc(43 * var(--u));
+  display:flex;flex-direction:column;justify-content:center;text-align:right;direction:rtl;background:#fff;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.tb:hover{transform:translateY(-4px) rotate(-.6deg)}
+.tb.l{background:#EDC5DF}.tb.p{background:#F591F3}
+.tb.sA{border-radius:calc(69.7 * var(--u))}
+.tb.sB{border-radius:calc(77.8 * var(--u)) 0 calc(69.7 * var(--u)) calc(69.7 * var(--u))}
+.tb.sC{border-radius:0 calc(69.7 * var(--u)) 0 calc(69.7 * var(--u))}
+.tb.sD{border-radius:0 calc(69.7 * var(--u)) calc(69.7 * var(--u)) calc(69.7 * var(--u))}
+.tb.sE{border-radius:calc(69.7 * var(--u)) calc(69.7 * var(--u)) calc(77.8 * var(--u)) 0}
+.tb cite{display:block;font-style:normal;font:500 max(12px,calc(21 * var(--u)))/1.2 "Ping HL",var(--body);color:#6A1FB0;margin-bottom:calc(4 * var(--u))}
+.tb.p cite{color:#4A0E80}
+.tb blockquote{margin:0;font:500 max(13px,calc(27 * var(--u)))/1.25 "Ping HL",var(--body);letter-spacing:-.03em;color:#1D1530}
+@media (max-width:700px){
+  .tst{--u:calc(100vw / 760);min-height:0;padding:70px 0 60px}
+  .tst-box{width:100%;height:auto;min-height:calc(1000 * var(--u))}
+  .tst-box>svg{width:calc(1920 * var(--u));height:calc(1080 * var(--u));left:calc(50% - 960 * var(--u))}
+  #tstEn1,#tstEn2{transform:translateX(560px)}#tstHe{transform:translateX(-640px);font-size:230px}
+  .tst-rows{position:relative;top:auto;padding-top:calc(430 * var(--u))}
+}
 /* header over light sections: logo turns dark */
 .foot-logo{position:relative;display:block;width:min(1600px,90vw);height:auto;margin:clamp(70px,9vw,150px) auto clamp(20px,3vw,46px);opacity:.92}
 .site-head .brand img{transition:filter .35s}
@@ -1059,21 +1074,20 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
 })();
 </script>
 
-<section class="tst" id="testimonials" data-light aria-labelledby="tstTitle">
-  <h2 class="sr" id="tstTitle">Testimonials – תגובות שקיבלתי על האתרים</h2>
-  <div class="tst-fade" aria-hidden="true"></div>
-  <!-- same treatment as ABOUT: Lia Element at its natural proportions, sized to fill the width, ink fading downwards -->
-  <svg class="tst-big" viewBox="0 0 2576 250" aria-hidden="true">
-    <defs><linearGradient id="tstFade" x1="0" y1="30" x2="0" y2="225" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6A4BEA"/><stop offset=".45" stop-color="#6A4BEA"/><stop offset="1" stop-color="#8E4CF2" stop-opacity=".3"/></linearGradient></defs>
-    <text x="1288" y="222" text-anchor="middle" font-family="Lia Element, sans-serif" font-weight="600" font-size="246"
-      fill="url(#tstFade)">Selected Comments</text>
-  </svg>
-  <div class="tst-grid" id="tstGrid" dir="ltr"></div>
+<section class="tst" id="testimonials" aria-labelledby="tstTitle">
+  <h2 class="sr" id="tstTitle">תגובות – Selected Comments</h2>
+  <div class="tst-bg" id="tstBg" aria-hidden="true"></div>
+  <div class="tst-box">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true" font-family="Lia Element, sans-serif" font-weight="600">
+      <text id="tstEn1" x="56" y="332" font-size="257.54" letter-spacing="-12.9" fill="#EDC5DF" fill-opacity=".12" direction="ltr">Selected</text>
+      <text id="tstEn2" x="56" y="531.1" font-size="257.54" letter-spacing="-12.9" fill="#EDC5DF" fill-opacity=".12" direction="ltr">Comments</text>
+      <text id="tstHe" x="1900.9" y="398.8" font-size="270.08" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">תגובות</text>
+    </svg>
+    <div class="tst-rows" id="tstRows"></div>
+  </div>
 </section>
 <script>
-/* Testimonials: real WhatsApp reactions from the earlier site, one inside each shape of a purple grid.
-   The shapes follow the design's pattern (3 rows × 5 columns, repeating): corners TL TR BR BL, R = rounded. */
+/* Comments: real WhatsApp reactions from the earlier site, in the design's speech bubbles, three drifting rows */
 (() => {
   const R = [
     ['אמאלה הזיההההה. נדיר ברמותתת','VORTEX','15:08','Shira Borodianski'],['תקשיבי, אני לא נרגעת. אני מסתכלת על זה שוב ושוב, הוא מהפנט.','VORTEX','15:09','Shira Borodianski'],
@@ -1091,57 +1105,48 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
     ['מיתוג מהמם אלופה! אהבתי את הצבעוניות','מיתוג','21:57','אסתי'],['מדהים!!! מיתוג כל כך שוווווה','מיתוג','23:31','חנה רוקח'],
     ['תודה לך על עבודה מושקעת, עם המון סבלנות ומקצועיות','מיתוג · לקוח','22:43','מוישי פרנצוז'],['שלמות!!! פשוט מדהים','מיתוג','10:29','אסתר'],['מוכשרת מה נעשה!!!','מיתוג','11:50','מלכי']
   ];
-  const grads = ['#3b3fd2,#9b2ee6','#6a35e0,#ff00ff','#9b2ee6,#ff9cf0','#5227FF,#C98BFF','#c42af0,#ff3fd8'];
-  const dots = n => '•'.repeat(n);
   // only the reactions themselves – no project names, times or "first site" hints
   const hide = ['זה וואווו לאתר ראשון! אם מפה את מתחילה, לאן תגיעי 🥰', 'בול הפוטנציאל נדיר!'];
-  const SHAPES = [['..R.', 'RRRR', '..RR', 'RRRR', '...R'],
-                  ['.R.R', 'R..R', 'RR..', 'R.R.', '.R.R'],
-                  ['....', 'RRRR', '.R.R', 'RRRR', '....']];
-  const grid = document.getElementById('tstGrid'), list = R.filter(r => !hide.includes(r[0]));
-  const radius = m => [...m].map(c => c === 'R' ? '50%' : '0').join(' ');
-  // some cells carry a light tint; the tints move along with the shapes every 2 seconds
-  const TINT = ['#EFE6FF', 'transparent', '#F7E8FF', 'transparent', 'transparent', '#E6E9FF', 'transparent', '#FBEAF6', 'transparent', 'transparent', '#EDE4FF', 'transparent', 'transparent'];
-  const tint = (i, s) => TINT[(i * 7 + s * 5) % TINT.length];
-  function build() {
-    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-    const n = Math.ceil(list.length / cols) * cols;                  // fill the last row with empty shapes
-    // the same person never sits next to (or right above/below) their own other comments:
-    // fill the cells one by one, each time taking the next comment whose writer is not among the cell's neighbours
-    const left = list.slice(), seq = [];
-    for (let i = 0; left.length; i++) {
-      const near = [seq[i - 1], seq[i - cols], seq[i - cols - 1], seq[i - cols + 1]].map(q => q && q[3]).filter(Boolean);
-      let j = left.findIndex(q => !q[3] || !near.includes(q[3]));
-      if (j < 0) j = 0;
-      seq.push(left.splice(j, 1)[0]);
-    }
-    let h = '';
-    for (let i = 0; i < n; i++) {
-      const r = Math.floor(i / cols), c = i % cols, m = SHAPES[r % 3][c % 5], q = seq[i];
-      h += `<figure class="tcell" dir="rtl"><div class="tshape" style="border-radius:${radius(m)};background-color:${tint(i, 0)}">` +
-        (q ? `<span class="tc-mark" style="background-image:linear-gradient(135deg,${grads[i % grads.length]})" aria-hidden="true">״</span>${q[3] ? `<cite class="tc-name">${q[3]}</cite>` : ''}<blockquote>${q[0]}</blockquote>` : '') +
-        `</div></figure>`;
-    }
-    grid.innerHTML = h;
-  }
-  build();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 150); });
-  // every 2 seconds the shapes trade places: each cell morphs into the shape of the next cell in the pattern
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    let shift = 0, seen = false;
-    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(grid);
-    setInterval(() => {
-      if (!seen || document.hidden) return;
-      shift++;
-      const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
-      grid.querySelectorAll('.tshape').forEach((el, i) => {
-        const r = Math.floor(i / cols), c = i % cols;
-        el.style.borderRadius = radius(SHAPES[(r + shift) % 3][(c + shift) % 5]);
-        el.style.backgroundColor = tint(i, shift);
-      });
-    }, 2000);
-  }
-})();
+  const list = R.filter(r => !hide.includes(r[0]));
+  // the design's three rows (right → left): colour + shape of each bubble, repeating along the row
+  const ROWS = [['w sB', 'l sA', 'w sC', 'l sD'], ['p sA', 'w sE', 'p sA', 'w sB'], ['w sB', 'l sA', 'w sC', 'l sD']];
+  const rowsEl = document.getElementById('tstRows'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // deal the comments into the rows so the same writer never sits twice in a row next to each other
+  const rows = [[], [], []];
+  list.forEach((q, i) => { const r = rows[i % 3]; if (r.length && r[r.length - 1][3] === q[3]) rows[(i + 1) % 3].push(q); else r.push(q); });
+  const bubble = (q, k, r, dup) => `<figure class="tb ${ROWS[r][k % 4]}"${dup ? ' aria-hidden="true"' : ''}>${q[3] ? `<cite>${q[3]}</cite>` : ''}<blockquote>${q[0]}</blockquote></figure>`;
+  const tracks = rows.map((items, r) => {
+    const row = document.createElement('div'); row.className = 'tst-row';
+    row.innerHTML = items.map((q, k) => bubble(q, k, r, 0)).join('') + items.map((q, k) => bubble(q, k, r, 1)).join('');
+    rowsEl.appendChild(row);
+    const o = { row, x: 0, dir: r % 2 ? -1 : 1, speed: 26 + r * 6, hold: false };
+    row.addEventListener('mouseenter', () => o.hold = true); row.addEventListener('mouseleave', () => o.hold = false);
+    return o;
+  });
+  // rows drift sideways in turns (each loops on its second copy); hovering a row pauses it
+  let seen = false, last = 0;
+  const frame = now => {
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 0); last = now;
+    tracks.forEach(o => {
+      const half = o.row.scrollWidth / 2; if (!half) return;
+      if (!o.hold) o.x += o.speed * dt * o.dir;
+      o.x = ((o.x % half) + half) % half;
+      o.row.style.transform = `translate3d(${(o.x - half).toFixed(1)}px,0,0)`;
+    });
+    if (seen && !still) requestAnimationFrame(frame); else last = 0;
+  };
+  tracks.forEach((o, i) => o.x = i * 160);
+  frame(0);
+  const sec = document.getElementById('testimonials');
+  new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was && !still) requestAnimationFrame(frame); }).observe(sec);
+  // the live net, like the other sections
+  if (window.HiMesh) {
+    const draw = window.HiMesh(document.getElementById('tstBg'));
+    let on = false, mx = 0, my = 0, tx = 0, ty = 0;
+    const loop = now => { mx += (tx - mx) * .05; my += (ty - my) * .05; draw(still ? 0 : now, mx, my); if (on && !still) requestAnimationFrame(loop); };
+    sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
+    new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(sec);
+  }})();
 </script>
 
 <section class="contact" id="contact" aria-labelledby="ctTitle">
