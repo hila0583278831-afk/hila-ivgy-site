@@ -37,8 +37,8 @@ window.PROJECTS = [
     text: ['האתר של Infinity Cruises נבנה כדי להעביר את ההרגשה של המסע עוד לפני שעולים לאונייה.',
            'עיצבתי הירו פנורמי של פיורד טורקיז, כותרת זכוכית ענקית שהאונייה עוברת דרכה וקריאה ברורה להצטרף למסע.'],
     gallery: [] },
-  { id: 'trolist', name: 'TROLIST', short: 'מדבקה חכמה לכבודה · בקרוב', hero: 'assets/works/trolist-d.jpg', heroOnly: true, wip: true,
-    text: ['TROLIST הוא מוצר חדש מעולם התעופה – מדבקה חכמה שמחליפה את תגית המזוודה. בניתי למותג את האתר ואת המיתוג מאפס.',
+  { id: 'trolist', name: 'TROLIST', short: 'בקרוב', hero: 'assets/works/trolist-d.jpg', heroOnly: true, wip: true,
+    text: ['בניתי למותג TROLIST את האתר ואת המיתוג מאפס.',
            'האתר עוד לא הושק, ולכן מוצג כאן רק ההירו. הסיפור המלא – בקרוב.'],
     gallery: [] }
 ];

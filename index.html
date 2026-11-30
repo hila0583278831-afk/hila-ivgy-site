@@ -288,35 +288,43 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .wl .acc img{display:block;width:80vw;aspect-ratio:3/2;margin:14px auto 4px;border-radius:12px;object-fit:cover;opacity:0;transform:scale(.94);transition:opacity .5s .15s,transform .8s cubic-bezier(.16,1,.3,1) .1s}
   .wl li.on .acc img{opacity:1;transform:none}
 }
-/* BRANDING: tall rounded cards in 5 columns that drift up and down in opposite directions */
-.brand{--u:calc(100vw/1920);position:relative;color:#fff;text-align:center;padding:0 0 calc(160*var(--u));font-family:'Lia Element',sans-serif;font-weight:600}
-.brand .tick{display:none}
-.brand .bk{margin:calc(68*var(--u)) 0 0;font-size:calc(330*var(--u));line-height:1;letter-spacing:-.02em;color:rgba(255,255,255,.25);font-weight:600}
-.brand .bsub{margin:calc(18*var(--u)) auto calc(70*var(--u));max-width:94vw;white-space:nowrap;font-size:clamp(17px,1.35vw,26px);line-height:1.5;color:#D9B8FF;font-weight:400}
-.bwall{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(10px,1.1vw,22px);width:min(1760px,96vw);margin:0 auto;
-  height:min(118vh,1200px);overflow:hidden;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.bcol{position:relative;overflow:visible}
-.btrack{display:flex;flex-direction:column;gap:clamp(10px,1.1vw,22px);will-change:transform}
-.bcard{position:relative;margin:0;border-radius:clamp(12px,1.2vw,22px);overflow:hidden;background:#1a1030;
-  box-shadow:0 18px 40px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
-.bcard img,.bcard video{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
-.bvid{cursor:pointer;min-height:200px;background:#120a22}
-.bsnd{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;
+/* ---------- BRANDING – 1:1 from the InDesign page (1920 × 1080): the live net rising from the bottom, faint "BRANDING",
+   pink "מיתוג", and five columns of 304 × 447.5 rounded frames (r 46, thin lilac line) that start under the titles at y 387
+   and drift up and down in turns, filled with the branding pieces ---------- */
+.br{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:#1D025F;font-family:'Lia Element',sans-serif;font-weight:600}
+.br-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+.br-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
+.br-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.br-box{position:absolute;left:50%;top:max(0px,calc((100svh - 1080 * var(--u)) / 2));bottom:0;width:calc(1920 * var(--u));transform:translateX(-50%)}
+.br-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none;z-index:0}
+.bwall{position:absolute;left:0;right:0;top:calc(387 * var(--u));bottom:0;z-index:1;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 calc(28 * var(--u)));mask-image:linear-gradient(180deg,transparent 0,#000 calc(28 * var(--u)))}
+.bcol{position:absolute;top:0;width:calc(304.1 * var(--u))}
+.btrack{display:flex;flex-direction:column;gap:calc(32.5 * var(--u));will-change:transform}
+.bcard{position:relative;flex:none;margin:0;width:calc(304.1 * var(--u));height:calc(447.5 * var(--u));border-radius:calc(46 * var(--u));overflow:hidden;background:rgba(29,2,95,.35);
+  box-shadow:inset 0 0 0 max(1px,calc(1.3 * var(--u))) rgba(245,189,255,.85);transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,filter .5s}
+.bcard img,.bcard video{display:block;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.bcard::before{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 max(1px,calc(1.3 * var(--u))) rgba(245,189,255,.85);pointer-events:none;z-index:1}
+.bvid{cursor:pointer;background:#120a22}
+.bsnd{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;pointer-events:none;z-index:2;
   background:rgba(255,255,255,.22) center/22px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9H3z'/%3E%3Cpath d='M16 9l5 6M21 9l-5 6' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
   -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,255,255,.35);transition:opacity .4s,transform .4s}
 .bvid.loud .bsnd{opacity:0;transform:scale(.7)}
 .bvid .bsnd{border:0;cursor:pointer;padding:0}
 .bvid.loud .bsnd:focus-visible{opacity:1;transform:none}
-.bcard::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;pointer-events:none;opacity:0;transition:opacity .4s;
-  background:linear-gradient(135deg,#B46BFF,#FF00FF 55%,#5227FF);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .bwall:hover .bcard{filter:brightness(.6) saturate(.8)}
-.bwall .bcard:hover{filter:none;transform:scale(1.03);box-shadow:0 0 0 1px rgba(255,159,252,.4),0 0 50px rgba(180,107,255,.55);z-index:2}
-.bwall .bcard:hover::after{opacity:1}
+.bwall .bcard:hover{filter:none;transform:scale(1.03);box-shadow:0 0 0 2px #F591F3,0 0 50px rgba(245,145,243,.45);z-index:2}
 .bwall .bcard:hover img{transform:scale(1.06)}
-@media (max-width:900px){.bwall{grid-template-columns:repeat(3,1fr);height:110vh}.bcol:nth-child(n+4){display:none}}
-@media (max-width:700px){.brand .bk{font-size:17vw}.brand .tick{height:56px}}
+.br-all{position:absolute;left:50%;bottom:calc(30 * var(--u) + 10px);transform:translateX(-50%);z-index:3;margin:0}
+.br-all a{display:inline-flex;align-items:center;gap:12px;height:max(44px,calc(64 * var(--u)));padding:0 max(22px,calc(40 * var(--u)));border-radius:999px;background:#fff;color:#8E359E;
+  text-decoration:none;font:500 max(15px,calc(26 * var(--u)))/1 "Ping HL",var(--body);letter-spacing:-.03em;white-space:nowrap;box-shadow:0 14px 40px -12px rgba(10,0,40,.6);transition:background .3s,color .3s}
+.br-all a:hover{background:#F591F3;color:#fff}
+/* phones: zoom in on the middle three columns; the two words are pulled into view */
+@media (max-width:700px){
+  .br{--u:calc(100vw / 1050);height:max(100svh,640px)}
+  .br-box{top:64px}
+  #brEn{transform:translateX(560px);font-size:200px}#brHe{transform:translateX(-420px)}
+}
 
 /* ---------- CONTACT ---------- */
 .contact{position:relative;background:#1A0E30;color:#fff;font-family:'Lia Element',sans-serif;font-weight:600;padding:clamp(40px,5vw,90px) clamp(14px,2.4vw,44px) 30px}
@@ -377,8 +385,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 
 
 /* ---------- under PROJECTS: drifting wall of project screens ---------- */
-/* the section starts in the colour the Projects net ends in, and melts into the dark sections below */
-.dw-sec{position:relative;background:linear-gradient(180deg,#12022C 0%,#12022C 70%,rgba(18,2,44,0) 100%)}
+/* the section starts in the colour the Projects net ends in and ends in the bright purple Branding starts with */
+.dw-sec{position:relative;background:linear-gradient(180deg,#12022C 0%,#12022C 58%,#3E0889 78%,#7A18DE 92%,#9221F4 100%)}
 .dw{position:relative;height:100vh;min-height:560px;overflow:hidden;perspective:1200px;perspective-origin:50% 50%;
   -webkit-mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%)}
 .dw-plane{position:absolute;top:50%;left:50%;display:flex;transform-style:preserve-3d;will-change:transform;
@@ -855,19 +863,24 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
   }
   new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(sec);
 })();
-</script><section class="brand" id="branding" aria-labelledby="brandTitle">
-  <i class="tick" aria-hidden="true"></i>
-  <h2 class="bk" id="brandTitle" lang="en">BRANDING</h2>
-  <div class="bwall" id="bwall" aria-label="עבודות מיתוג"></div>
-  <p class="to-page"><a class="to-btn" href="branding.html">לכל עבודות המיתוג <svg width="34" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
+</script><section class="br" id="branding" aria-labelledby="brandTitle">
+  <div class="br-bg" id="brBg" aria-hidden="true"></div>
+  <div class="br-box" id="brBox">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true" font-family="Lia Element, sans-serif" font-weight="600" font-size="270.08">
+      <text id="brEn" x="81.9" y="346.1" letter-spacing="-13.5" fill="#EDC5DF" fill-opacity=".12">BRANDING</text>
+      <text id="brHe" x="1815.8" y="374.1" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">מיתוג</text>
+    </svg>
+    <h2 class="sr" id="brandTitle">מיתוג</h2>
+    <div class="bwall" id="bwall" aria-label="עבודות מיתוג"></div>
+  </div>
+  <p class="br-all"><a href="branding.html">לכל עבודות המיתוג <svg width="30" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
 </section>
 <script>
-/* BRANDING wall: mostly the Hadas Capital campaign, the women's-retreat ad and the Shilat film, plus one piece per other brand.
-   Every piece keeps its own proportions (nothing is cropped). Columns loop endlessly, alternating up / down;
-   scrolling gives them a push, hovering a column pauses it, clicking the film toggles its sound. */
+/* BRANDING wall: the same pieces as before, now in the design's five columns of equal rounded frames.
+   Columns loop endlessly, alternating up / down; scrolling gives them a push, hovering a column pauses it,
+   clicking the film toggles its sound. Column x = 136.4 + 340.7·i, first frame at y 436.5 (odd columns 58.5). */
 (() => {
-  const wall = document.getElementById('bwall'); if (!wall) return;
-  const C = [
+  const wall = document.getElementById('bwall'), box = document.getElementById('brBox'); if (!wall) return;  const C = [
     ['ad-women', 'marom-sign.webp', 'h00', 'b03', 'h10', 'b14'],
     ['h08', 'b01', 'h11', 'b06', 'h01', 'marom-kit.webp'],
     ['VIDEO', 'h09', 'b05', 'h04', 'b20'],
@@ -884,7 +897,7 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     b03: 'כרטיסי ביקור ZERO TEN בעיצוב בוטני', b04: 'מיתוג מוצרי ספא לאורטל', b05: 'ערכת מיתוג עסקי למשה אושרי',
     b06: 'כוסות קפה ממותגות לפרוטיק', b09: 'פלייר ל-ESTILO מטבחים', b11: 'מדבקות עגולות לסילבר ליין',
     b12: 'ניירת משרדית ממותגת לצבי נקר', b14: 'כרזה קליגרפית – אמונה', b20: 'הזמנת חתונה מעוצבת',
-    b24: 'שלט TROLIST בשדה התעופה', b28: 'כרזה לפרשת נח',
+    b24: 'שלט TROLIST', b28: 'כרזה לפרשת נח',
     'marom-sign.webp': 'לוגו MAROM ניהול נכסים בזהב על קיר שיש', 'marom-lobby.webp': 'לובי משרד MAROM עם לוגו ודלפק קבלה',
     'marom-folder.webp': 'תיקייה וחומרי דפוס ממותגים ל-MAROM', 'marom-kit.webp': 'ערכת ניירת ל-MAROM – תיקייה, כרטיס ביקור, מעטפה ועט'
   };
@@ -911,11 +924,11 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     return fig;
   };
   const cols = C.map((list, c) => {
-    const col = document.createElement('div'); col.className = 'bcol';
+    const col = document.createElement('div'); col.className = 'bcol'; col.style.left = `calc(${(136.4 + 340.7 * c).toFixed(1)} * var(--u))`;
     const tr = document.createElement('div'); tr.className = 'btrack'; col.appendChild(tr); wall.appendChild(col);
     list.forEach(k => tr.appendChild(make(k, 0)));
     list.forEach(k => tr.appendChild(make(k, 1)));   // second copy for a seamless loop
-    const o = { tr, dir: c % 2 ? 1 : -1, speed: 0.32 + (c % 3) * 0.06, y: c % 2 ? -300 : -40, hold: false };
+    const o = { tr, dir: c % 2 ? 1 : -1, speed: 0.32 + (c % 3) * 0.06, y: null, start: c % 2 ? 58.5 - 387 : 436.5 - 387, hold: false };
     col.addEventListener('mouseenter', () => o.hold = true);
     col.addEventListener('mouseleave', () => o.hold = false);
     return o;
@@ -927,18 +940,24 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     vids.forEach(v => { if (on && !stopped()) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => {}); } else { v.pause(); v.muted = true; v.parentNode.classList.remove('loud'); } });
   }, { rootMargin: '200px' }).observe(wall);
   addEventListener('scroll', () => { push += (scrollY - lastY) * 0.35; lastY = scrollY; }, { passive: true });
+  const place = o => { const half = o.tr.scrollHeight / 2; if (!half) return; o.y = ((o.y % half) - half) % half; o.tr.style.transform = `translate3d(0,${o.y.toFixed(1)}px,0)`; };
+  const reset = () => { const u = box.clientWidth / 1920; cols.forEach(o => { o.y = o.start * u; place(o); }); };
+  reset(); addEventListener('resize', reset);
   (function tick() {
     if (on && !reduce && !stopped()) {
       push *= 0.9;
-      cols.forEach(o => {
-        const half = o.tr.scrollHeight / 2; if (!half) return;
-        o.y += (o.hold ? 0 : o.speed + Math.abs(push) * 0.08) * o.dir;
-        o.y = ((o.y % half) - half) % half;          // keep in (-half, 0]
-        o.tr.style.transform = `translate3d(0,${o.y}px,0)`;
-      });
+      cols.forEach(o => { o.y += (o.hold ? 0 : o.speed + Math.abs(push) * 0.08) * o.dir; place(o); });
     }
     requestAnimationFrame(tick);
   })();
+  // the live net at the bottom, like Projects
+  if (window.HiMesh) {
+    const sec = document.getElementById('branding'), draw = window.HiMesh(document.getElementById('brBg'));
+    let seen = false, mx = 0, my = 0, tx = 0, ty = 0;
+    const loop = now => { mx += (tx - mx) * .05; my += (ty - my) * .05; draw(reduce ? 0 : now, mx, my); if (seen && !reduce) requestAnimationFrame(loop); };
+    sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
+    new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe(sec);
+  }
 })();</script>
 </div><!-- /wwrap --><script src="assets/gradient-waves.js"></script>
 <script>
@@ -954,7 +973,7 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
    slot and on up behind the pink "פרוייקטים" – each one grows to full size as it settles in the slot. */
 (() => {
   const sec = document.getElementById('works-list'), slot = document.getElementById('pjSlot'), all = document.getElementById('pjAll');
-  const W = [['ravitz', 'RAVITZ ניהול נכסים', 'ניהול נכסים יוקרתי בירושלים'], ['trolist', 'TROLIST', 'מדבקה חכמה לכבודה · בקרוב'],
+  const W = [['ravitz', 'RAVITZ ניהול נכסים', 'ניהול נכסים יוקרתי בירושלים'], ['trolist', 'TROLIST', 'בקרוב'],
              ['hapisga', 'הפסגה', 'מגדל מגורים יוקרתי על קו המים'], ['avney', 'אבני הכתר', 'יזמות ושיווק נדל״ן בירושלים'],
              ['event', 'אירוע חד פעמי', 'כל מה שצריך לשולחן מושלם'], ['biscotti', 'Biscotti', 'מאפים ועוגות בוטיק'], ['vortex', 'VORTEX', 'חוויות מוטורספורט']];
   slot.innerHTML = W.map(([id, name, short]) =>
