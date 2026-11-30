@@ -44,6 +44,31 @@ a{color:#FFFFFF}a:hover{color:#E9D9FF}
 .hb-talk:hover,.hb-go:hover{background:#FF00FF;color:#fff}
 .hb-menu:hover{background:#F1ECFF}
 @media (max-width:480px){.hb-go{display:none}.hbtns{--h:44px}.hb-talk{padding:0 20px;font-size:16px}}
+/* header 1:1 with the hero page of the design (1920 × 1080 units, same --u as the hero):
+   logo at x 124 (lined up with the badge), buttons ending at x 1788.5 (lined up with the copy), top 51.3;
+   menu = white leaf with a square bottom-right corner, "שנדבר?" = white pill, then a pink leaf with a square bottom-left corner */
+.site-head{--u:max(.72px,min(calc(100vw / 1920),calc(100svh / 1080)));top:calc(51.3 * var(--u));left:calc(124 * var(--u));right:calc(131.5 * var(--u));align-items:flex-end}
+.site-head .brand img{width:calc(282 * var(--u));height:auto;margin-bottom:calc(.4 * var(--u))}
+.hbtns{gap:0}
+.hb{box-shadow:none}
+.hb-menu{width:calc(52.2 * var(--u));height:calc(53.8 * var(--u));border-radius:calc(26.9 * var(--u)) calc(26.9 * var(--u)) 0 calc(26.9 * var(--u));background:#fff}
+.hb-menu span{display:flex;flex-direction:column;align-items:flex-start;width:calc(22.8 * var(--u));margin:0 auto}
+.hb-menu i{width:100%;height:calc(2.4 * var(--u));margin:0;background:#8E359E}
+.hb-menu i+i{width:64%;margin:calc(4.6 * var(--u)) 0 0}
+.site-head.open .hb-menu i{background:#8E359E}
+.site-head.open .hb-menu i:first-child{transform:translateY(calc(3.5 * var(--u))) rotate(45deg);width:100%}
+.site-head.open .hb-menu i+i{transform:translateY(calc(-3.5 * var(--u))) rotate(-45deg);width:100%;margin-inline-start:0}
+.hb-talk{width:calc(148.1 * var(--u));height:calc(55 * var(--u));padding:0;margin-inline:calc(7.8 * var(--u)) calc(5.9 * var(--u));border-radius:calc(27.5 * var(--u));
+  background:#fff;color:#8E359E;font:500 calc(22.34 * var(--u))/1 "Ping HL",var(--body);letter-spacing:-.05em}
+.hb-go{width:calc(52.2 * var(--u));height:calc(53.8 * var(--u));border-radius:calc(26.9 * var(--u)) calc(26.9 * var(--u)) calc(26.9 * var(--u)) 0;background:#F591F3;color:#fff}
+.hb-go svg{display:none}
+.hb-talk:hover{background:#F591F3;color:#fff}
+.hb-go:hover{background:#fff}
+/* phones: same shapes, fixed sizes, 20px side margins like the hero copy */
+@media (max-width:700px){
+  .site-head{--u:.76px;top:18px;left:20px;right:20px;align-items:center}
+  .site-head .brand img{width:auto;height:19px;margin:0}
+}
 /* ---------- menu drawer: slides in from the right, big white links ---------- */
 .hb-wrap{position:relative;z-index:2}
 .menu-panel{position:fixed;z-index:1;top:0;right:0;bottom:0;width:min(640px,100vw);box-sizing:border-box;overflow:auto;
