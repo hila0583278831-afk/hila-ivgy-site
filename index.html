@@ -438,8 +438,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .tst::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12022C,rgba(18,2,44,0))}
 .tst-box{position:relative;width:calc(1920 * var(--u));height:calc(1080 * var(--u));margin:0 auto}
 .tst-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.tst-rows{position:absolute;left:0;right:0;top:calc(464 * var(--u));display:flex;flex-direction:column;gap:calc(21.4 * var(--u));
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+/* the rows run the full width of the screen, edge to edge (not just the 1920-wide design box) */
+.tst-rows{position:absolute;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(464 * var(--u));display:flex;flex-direction:column;gap:calc(21.4 * var(--u))}
 .tst-row{display:flex;gap:calc(27.6 * var(--u));width:max-content;will-change:transform}
 .tb{flex:none;box-sizing:border-box;width:calc(445.4 * var(--u));min-height:calc(139.4 * var(--u));margin:0;padding:calc(18 * var(--u)) calc(43 * var(--u));
   display:flex;flex-direction:column;justify-content:center;text-align:right;direction:rtl;background:#fff;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
@@ -458,7 +458,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .tst-box{width:100%;height:auto;min-height:calc(1000 * var(--u))}
   .tst-box>svg{width:calc(1920 * var(--u));height:calc(1080 * var(--u));left:calc(50% - 960 * var(--u))}
   #tstEn1,#tstEn2{transform:translateX(560px)}#tstHe{transform:translateX(-640px);font-size:230px}
-  .tst-rows{position:relative;top:auto;padding-top:calc(430 * var(--u))}
+  .tst-rows{position:relative;top:auto;left:auto;right:auto;padding-top:calc(430 * var(--u))}
 }
 /* header over light sections: logo turns dark */
 .foot-logo{position:relative;display:block;width:min(1600px,90vw);height:auto;margin:clamp(70px,9vw,150px) auto clamp(20px,3vw,46px);opacity:.92}
