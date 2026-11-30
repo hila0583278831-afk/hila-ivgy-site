@@ -295,6 +295,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .br-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
 .br-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
 .br-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* the top picks up the dark bottom of the Projects net, so there is no hard line between them */
+.br::before{content:"";position:absolute;left:0;right:0;top:0;height:16%;z-index:0;pointer-events:none;background:linear-gradient(180deg,#12022C,rgba(18,2,44,0))}
 /* the bottom melts into the bright purple the About section starts with, so there is no hard line between them */
 .br::after{content:"";position:absolute;left:0;right:0;bottom:0;height:15%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(18,2,44,0),#3E0889 55%,#9221F4)}
 .br-box{position:absolute;left:50%;top:max(0px,calc((100svh - 1080 * var(--u)) / 2));bottom:0;width:calc(1920 * var(--u));transform:translateX(-50%)}
@@ -392,22 +394,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .pcell .pnum{font-size:92px;top:-.34em;left:.12em}}
 
 
-/* ---------- under PROJECTS: drifting wall of project screens ---------- */
-/* the section starts in the colour the Projects net ends in and ends in the bright purple Branding starts with */
-.dw-sec{position:relative;background:linear-gradient(180deg,#12022C 0%,#12022C 58%,#3E0889 78%,#7A18DE 92%,#9221F4 100%)}
-.dw{position:relative;height:100vh;min-height:560px;overflow:hidden;perspective:1200px;perspective-origin:50% 50%;
-  -webkit-mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%)}
-.dw-plane{position:absolute;top:50%;left:50%;display:flex;transform-style:preserve-3d;will-change:transform;
-  transform:translate(-50%,-50%) scale(1.18) rotateX(16deg) rotateY(-14deg) translateZ(-120px)}
-.dw-col{position:relative;width:calc(var(--tw) + var(--gap));transform-style:preserve-3d}
-.dw-track{display:flex;flex-direction:column;will-change:transform;transform-style:preserve-3d}
-.dw-tile{position:relative;display:block;height:calc(var(--th) + var(--gap));flex:none;outline:none;transform-style:preserve-3d}
-.dw-in{position:absolute;inset:calc(var(--gap) / 2);border-radius:14px;overflow:hidden;background:#140C24;opacity:.6;pointer-events:none;
-  box-shadow:0 0 0 1px rgba(215,190,255,.25);transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .42s}
-.dw-in::after{content:"";position:absolute;inset:0;background:#1D025F;opacity:.45;transition:opacity .42s}
-.dw-in img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
-.dw-tile.on .dw-in,.dw-tile:focus-visible .dw-in{opacity:1;transform:translateZ(64px);box-shadow:0 0 0 2px #F591F3,0 24px 60px -18px rgba(10,0,40,.8),0 0 40px rgba(245,145,243,.35)}
-.dw-tile.on .dw-in::after,.dw-tile:focus-visible .dw-in::after{opacity:0}/* ---------- under WORKS: 3D project gallery around the avatar ---------- */
+/* ---------- under WORKS: 3D project gallery around the avatar ---------- */
 .pg3{position:relative;height:240vh}
 .pg-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective-origin:50% 42%;
   background:radial-gradient(55% 45% at 50% 46%,rgba(150,95,255,.28),transparent 72%),radial-gradient(40% 22% at 50% 84%,rgba(196,120,255,.2),transparent 70%);
@@ -533,8 +520,9 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .ab-box{position:relative;z-index:1;width:calc(1920 * var(--u));min-height:calc(1080 * var(--u));margin:0 auto}
 .ab-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none}
 /* cartoon avatar standing in the design's figure frame */
-.about-avatar{position:absolute;left:calc(136.5 * var(--u));top:calc(390.5 * var(--u));width:calc(567 * var(--u));height:calc(591 * var(--u));margin:0}
-.about-avatar img,.about-avatar .ava-talk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 40px 60px rgba(20,6,50,.55));
+/* she leans on the text panel: arms crossed, her shoulder resting on its left edge, in front of it */
+.about-avatar{position:absolute;left:calc(640 * var(--u));top:calc(250 * var(--u));width:calc(374 * var(--u));height:calc(720 * var(--u));margin:0;z-index:2;transform:rotate(-2deg);transform-origin:50% 100%}
+.about-avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(-18px 30px 40px rgba(20,6,50,.5));
   -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
 .about-avatar .ava-talk{opacity:0;transform:scale(1.16);transform-origin:50% 100%;transition:opacity .5s}
 .about-avatar.talking .ava-talk{opacity:1}
@@ -562,7 +550,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .ab-box{width:100%;min-height:0;padding-top:calc(330 * var(--u))}
   .ab-box>svg{width:calc(1920 * var(--u));left:calc(50% - 960 * var(--u))}
   #abEn{transform:translateX(470px);font-size:150px}#abHe{transform:translateX(-400px)}
-  .about-avatar{position:relative;left:auto;top:auto;width:62%;height:auto;aspect-ratio:567/591;margin:0 auto -8vw;z-index:2}
+  .about-avatar{position:relative;left:auto;top:auto;width:48%;height:auto;aspect-ratio:820/1579;margin:0 auto -14vw;z-index:2;transform:none}
   .leaf{position:relative;left:auto;top:auto;width:auto;min-height:0;margin:0 20px;padding:30px 24px 28px;border-radius:44px 0 44px 44px}
   .leaf .about-lead{font-size:28px}.leaf .about-text{font-size:17px}.leaf .about-end{font-size:21px}
 }
@@ -804,73 +792,7 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     <p class="pj-all" id="pjAll"><a href="works.html">לכל העבודות והסיפורים שמאחוריהן <svg width="30" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
   </div>
 </section>
-<!-- under PROJECTS: a drifting wall of project screens (after React Bits' DriftWall, vanilla).
-     A tilted plane of columns that glide up and down in turns; the mouse tilts the wall a little,
-     hovering a screen stops its column and lifts the screen toward you, clicking opens the project. -->
-<section class="dw-sec" id="driftWall" aria-label="קיר פרויקטים"><div class="dw">
-  <div class="dw-plane" id="dwPlane"></div>
-</div></section>
-<script>
-(() => {
-  const sec = document.getElementById('driftWall'), plane = document.getElementById('dwPlane');
-  // home pages and inner pages of every site (TROLIST and RAVITZ only with their approved hero images)
-  const S = (f, id) => ({ src: 'assets/' + f, id });
-  const ITEMS = [S('shots/hapisga.webp', 'hapisga'), S('shots/in-avney-1.jpg', 'avney'), S('works/ravitz-d.jpg', 'ravitz'), S('shots/event.webp', 'event'),
-    S('shots/vortex.webp', 'vortex'), S('shots/in-hapisga-2.jpg', 'hapisga'), S('shots/home-biscotti.jpg', 'biscotti'), S('works/trolist-d.jpg', 'trolist'),
-    S('shots/avney.webp', 'avney'), S('shots/in-event-2.jpg', 'event'), S('shots/in-vortex-0.jpg', 'vortex'), S('shots/in-hapisga-4.jpg', 'hapisga'),
-    S('shots/biscotti.webp', 'biscotti'), S('shots/in-avney-3.jpg', 'avney'), S('shots/in-event-0.jpg', 'event'), S('shots/home-infinity.jpg', 'infinity'),
-    S('shots/in-hapisga-1.jpg', 'hapisga'), S('shots/in-vortex-b.jpg', 'vortex'), S('shots/home-avney.jpg', 'avney'), S('shots/in-hapisga-6.jpg', 'hapisga')];
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cols = [], hotCol = -1, px = 0, py = 0, tx = 0, ty = 0, seen = false, last = 0, loaded = false;
-  function build() {
-    const phone = innerWidth < 700, n = phone ? 3 : 5;
-    const tw = phone ? Math.min(innerWidth * .52, 240) : Math.min(innerWidth * .2, 340), th = tw * 2 / 3, gap = phone ? 12 : 20;
-    sec.style.setProperty('--tw', tw + 'px'); sec.style.setProperty('--th', th + 'px'); sec.style.setProperty('--gap', gap + 'px');
-    plane.textContent = ''; cols = [];
-    for (let c = 0; c < n; c++) {
-      const list = ITEMS.filter((_, i) => i % n === c);
-      const col = document.createElement('div'); col.className = 'dw-col';
-      const track = document.createElement('div'); track.className = 'dw-track';
-      const copyH = list.length * (th + gap), copies = Math.max(2, Math.ceil(innerHeight * 1.8 / copyH) + 1);
-      for (let k = 0; k < copies; k++) list.forEach(it => {
-        const a = document.createElement('a'); a.className = 'dw-tile'; a.href = 'project.html?id=' + it.id; a.dataset.col = c;
-        if (k) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
-        a.innerHTML = `<span class="dw-in"><img data-src="${it.src}" alt="${k ? '' : 'פרויקט – ' + it.id}" decoding="async" draggable="false"></span>`;
-        track.appendChild(a);
-      });
-      col.appendChild(track); plane.appendChild(col);
-      const f = 1 + .45 * ((((c * .618034) + .35) % 1) * 2 - 1);
-      cols.push({ track, copyH, off: copyH * ((c * .37) % 1), v: 0, base: 42 * f * (c % 2 ? -1 : 1) });
-    }
-    if (loaded) load();
-  }
-  // the screens load once the wall comes near (lazy loading does not fire reliably inside the tilted 3D plane)
-  const load = () => { loaded = true; plane.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
-  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '800px 0px' }).observe(sec);
-  build();
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
-  sec.addEventListener('pointermove', e => {
-    const r = sec.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
-    const tile = e.target.closest && e.target.closest('.dw-tile');
-    sec.querySelectorAll('.dw-tile.on').forEach(t => t !== tile && t.classList.remove('on'));
-    if (tile) { tile.classList.add('on'); hotCol = +tile.dataset.col; } else hotCol = -1;
-  });
-  sec.addEventListener('pointerleave', () => { tx = ty = 0; hotCol = -1; sec.querySelectorAll('.dw-tile.on').forEach(t => t.classList.remove('on')); });
-  function frame(now) {
-    const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now;
-    px += (tx * 4.8 - px) * (1 - Math.exp(-dt / .12)); py += (-ty * 4.8 - py) * (1 - Math.exp(-dt / .12));
-    plane.style.transform = `translate(-50%,-50%) scale(1.18) rotateX(${(16 + py).toFixed(2)}deg) rotateY(${(-14 + px).toFixed(2)}deg) translateZ(-120px)`;
-    if (!still) cols.forEach((o, c) => {
-      const target = c === hotCol ? 0 : o.base;
-      o.v += (target - o.v) * (1 - Math.exp(-dt / (target === 0 ? .16 : .28)));
-      o.off = ((o.off + o.v * dt) % o.copyH + o.copyH) % o.copyH;
-      o.track.style.transform = `translate3d(0,${(-o.off).toFixed(1)}px,0)`;
-    });
-    if (seen) requestAnimationFrame(frame); else last = 0;
-  }
-  new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(sec);
-})();
-</script><section class="br" id="branding" aria-labelledby="brandTitle">
+<section class="br" id="branding" aria-labelledby="brandTitle">
   <div class="br-bg" id="brBg" aria-hidden="true"></div>
   <div class="br-box" id="brBox">
     <svg viewBox="0 0 1920 1080" aria-hidden="true" font-family="Lia Element, sans-serif" font-weight="600" font-size="270.08">
@@ -1029,26 +951,14 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
       <text id="abEn" x="50" y="290.8" font-size="210.45" letter-spacing="-10.5" fill="#EDC5DF" fill-opacity=".09" direction="ltr">BEHIND THE VISION</text>
       <text id="abHe" x="1759.8" y="398.8" font-size="270.08" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">אודותי</text>
     </svg>
-    <figure class="about-avatar"><img src="assets/avatar-toon.png" alt="הילה – אווטר מאויר">
-      <video class="ava-talk" muted loop playsinline preload="none" aria-hidden="true" hidden></video></figure>
+    <figure class="about-avatar"><img src="assets/avatar-white.png" alt="הילה – אווטר מאויר בחולצה לבנה, ידיים שלובות" width="820" height="1579" loading="lazy" decoding="async"></figure>
     <div class="leaf">
       <h2 class="about-lead" id="aboutTitle">אני הילה, ואני מעצבת<br>וממתגת עסקים <span class="hl">מהלוגו ועד האתר.</span></h2>
       <p class="about-text">אני אוהבת להיכנס לעומק של כל עסק, לזהות את מה שמייחד אותו ולתרגם את זה לשפה חזותית מדויקת ומלאת אופי.</p>
       <p class="about-text">בשילוב של חשיבה יצירתית, אסטרטגיה וכלים חדשניים, אני יוצרת מיתוג ואתרים שלא רק נראים אחרת — אלא מספרים את הסיפור הנכון, יוצרים חיבור ומשאירים רושם.</p>
       <p class="about-text about-end">כי לכל עסק יש משהו ששווה לראות.</p>
       <a class="about-cta" href="#contact">בואו נדבר <svg width="22" height="12" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="3"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a>
-    </div>    <script>
-    /* the avatar "tells" the text: a looping clip of her talking with her hands (transparent VP9 webm).
-       Browsers that can't show a transparent webm (Safari) keep the still image. It plays only while the section is on screen. */
-    (() => {
-      const fig = document.querySelector('.about-avatar'), v = fig.querySelector('video'), img = fig.querySelector('img');
-      const apple = /Apple/.test(navigator.vendor) || /iPhone|iPad/.test(navigator.userAgent);
-      if (apple || matchMedia('(prefers-reduced-motion: reduce)').matches || !v.canPlayType('video/webm; codecs="vp9"')) return;
-      v.src = 'assets/avatar-talk.webm'; v.hidden = false;
-      v.addEventListener('playing', () => fig.classList.add('talking'), { once: true });
-      new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .2 }).observe(fig);
-    })();
-    </script>
+    </div>
   </div>
 </section>
 <script>
