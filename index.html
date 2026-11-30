@@ -208,6 +208,9 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .pj{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;height:calc(var(--n,7) * 85svh + 100svh);background:#1D025F}
 .pj-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
 .pj-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+/* the hero's live net, flipped: the same gradient and rolling wire hills, here rising from the bottom */
+.pj-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
+.pj-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .pj-box{position:absolute;left:50%;top:50%;width:calc(1920 * var(--u));height:calc(1080 * var(--u));transform:translate(-50%,-50%)}
 .pj-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .pj-back{z-index:0}.pj-front{z-index:2}
@@ -678,45 +681,49 @@ html[data-a11y-size="3"] :is(p,blockquote,label,h3,.ct-nav a,.ct-links a,.menu-l
   });
   // 4 – no smoke over the hero
   new IntersectionObserver(e => { const g = document.getElementById('ghostLayer'); g && g.classList.toggle('off', e[0].intersectionRatio > .3); }, { threshold: [0, .3, .6, 1] }).observe(hero);
-  // 2 – live mesh
-  const cv = document.createElement('canvas'), cx = cv.getContext('2d');
-  bg.appendChild(cv); bg.classList.add('live');
-  const NX = 84, NZ = 40, P = new Float32Array(NX * NZ * 3);
-  let W = 0, H = 0, seen = true;
-  const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = bg.clientWidth; H = bg.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
-  size(); new ResizeObserver(() => { size(); if (still) mesh(0); }).observe(bg);
-  let mx = 0, my = 0, tx = 0, ty = 0;
-  function mesh(now) {
-    const t = now / 1000, phone = W < 700;
-    const sky = phone ? Math.min(H, innerHeight * 1.05) : H;            // on phones the net covers the first screen only
-    const f = W * (phone ? .9 : .55), Cf = sky * .78, hz = -sky * .1 + my * sky * .03;
-    const Z0 = 1.7, Z1 = 9;
-    for (let k = 0; k < NZ; k++) {
-      const z = Z0 + (Z1 - Z0) * Math.pow(k / (NZ - 1), 1.35);
-      for (let i = 0; i < NX; i++) {
-        const x = (i / (NX - 1) - .5) * 2 * (W / 2) * Z1 / f * 1.15 + mx * .9;
-        const h = .55 * Math.sin(x * .7 + z * .35 + t * .32) + .35 * Math.sin(z * 1.1 - x * .25 - t * .27) + .15 * Math.sin((x + z) * 1.6 + t * .5);
-        const o = (k * NX + i) * 3;
-        P[o] = W / 2 + (x - mx * .9) * f / z; P[o + 1] = hz + (Cf - h * Cf * 1.15) / z; P[o + 2] = h;
+  // 2 – live mesh (window.HiMesh is reused by the Projects section, which shows the same net flipped at its bottom)
+  window.HiMesh = host => {
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d');
+    host.appendChild(cv); host.classList.add('live');
+    const NX = 84, NZ = 40, P = new Float32Array(NX * NZ * 3);
+    let W = 0, H = 0;
+    const size = () => { const d = Math.min(2, devicePixelRatio || 1); W = host.clientWidth; H = host.clientHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0); };
+    size(); new ResizeObserver(size).observe(host);
+    return (now, mx = 0, my = 0) => {
+      const t = now / 1000, phone = W < 700;
+      const sky = phone ? Math.min(H, innerHeight * 1.05) : H;            // on phones the net covers the first screen only
+      const f = W * (phone ? .9 : .55), Cf = sky * .78, hz = -sky * .1 + my * sky * .03;
+      const Z0 = 1.7, Z1 = 9;
+      for (let k = 0; k < NZ; k++) {
+        const z = Z0 + (Z1 - Z0) * Math.pow(k / (NZ - 1), 1.35);
+        for (let i = 0; i < NX; i++) {
+          const x = (i / (NX - 1) - .5) * 2 * (W / 2) * Z1 / f * 1.15 + mx * .9;
+          const h = .55 * Math.sin(x * .7 + z * .35 + t * .32) + .35 * Math.sin(z * 1.1 - x * .25 - t * .27) + .15 * Math.sin((x + z) * 1.6 + t * .5);
+          const o = (k * NX + i) * 3;
+          P[o] = W / 2 + (x - mx * .9) * f / z; P[o + 1] = hz + (Cf - h * Cf * 1.15) / z; P[o + 2] = h;
+        }
       }
-    }
-    cx.clearRect(0, 0, W, H);
-    for (let pass = 0; pass < 2; pass++) {
-      cx.lineWidth = pass ? 1.2 : 4;
-      for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) {
-        const o = (k * NX + i) * 3, near = k / (NZ - 1);
-        const crest = Math.max(0, Math.min(1, (P[o + 2] + .4) / 1.4));
-        const fade = (1 - near * .45) * Math.max(0, 1 - Math.max(0, (P[o + 1] - sky * .3) / (sky * .2)));   // dims toward the horizon and toward the bottom of the net
-        const a = Math.max(0, (.32 + .68 * crest) * fade) * (pass ? 1 : .22);
-        if (a < .01) continue;
-        cx.strokeStyle = `rgba(${150 + 70 * crest | 0},${80 + 60 * crest | 0},255,${a.toFixed(3)})`;
-        cx.beginPath();
-        if (i < NX - 1) { cx.moveTo(P[o], P[o + 1]); cx.lineTo(P[o + 3], P[o + 4]); }
-        if (k > 0) { const q = o - NX * 3; cx.moveTo(P[o], P[o + 1]); cx.lineTo(P[q], P[q + 1]); }
-        cx.stroke();
+      cx.clearRect(0, 0, W, H);
+      for (let pass = 0; pass < 2; pass++) {
+        cx.lineWidth = pass ? 1.2 : 4;
+        for (let k = 0; k < NZ; k++) for (let i = 0; i < NX; i++) {
+          const o = (k * NX + i) * 3, near = k / (NZ - 1);
+          const crest = Math.max(0, Math.min(1, (P[o + 2] + .4) / 1.4));
+          const fade = (1 - near * .45) * Math.max(0, 1 - Math.max(0, (P[o + 1] - sky * .3) / (sky * .2)));   // dims toward the horizon and toward the bottom of the net
+          const a = Math.max(0, (.32 + .68 * crest) * fade) * (pass ? 1 : .22);
+          if (a < .01) continue;
+          cx.strokeStyle = `rgba(${150 + 70 * crest | 0},${80 + 60 * crest | 0},255,${a.toFixed(3)})`;
+          cx.beginPath();
+          if (i < NX - 1) { cx.moveTo(P[o], P[o + 1]); cx.lineTo(P[o + 3], P[o + 4]); }
+          if (k > 0) { const q = o - NX * 3; cx.moveTo(P[o], P[o + 1]); cx.lineTo(P[q], P[q + 1]); }
+          cx.stroke();
+        }
       }
-    }
-  }
+    };
+  };
+  const drawSky = window.HiMesh(bg);
+  let mx = 0, my = 0, tx = 0, ty = 0, seen = true;
+  const mesh = now => drawSky(now, mx, my);
   // 3 – sculpture tilt + light
   const shine = document.getElementById('hShine');
   let sx = .5;
@@ -869,7 +876,7 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
 
 <section class="pj" id="works-list" aria-labelledby="pjTitle">
   <div class="pj-stage">
-    <div class="pj-bg" aria-hidden="true"></div>
+    <div class="pj-bg" id="pjBg" aria-hidden="true"></div>
     <div class="pj-box">
       <svg class="pj-back" viewBox="0 0 1920 1080" aria-hidden="true"><text id="pjEn" x="56" y="341.4" font-family="Lia Element, sans-serif" font-weight="600" font-size="320.93" letter-spacing="-16" fill="#EDC5DF" fill-opacity=".12">Projects</text></svg>
       <div class="pj-slot" id="pjSlot" dir="rtl"></div>
@@ -1111,6 +1118,14 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
   }
   const q = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
   addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); render();
+  // the live net at the bottom (drawn only while the section is on screen; it leans a little with the mouse)
+  if (window.HiMesh) {
+    const draw = window.HiMesh(document.getElementById('pjBg'));
+    let on = false, mx = 0, my = 0, tx = 0, ty = 0;
+    const loop = now => { mx += (tx - mx) * .05; my += (ty - my) * .05; draw(still ? 0 : now, mx, my); if (on && !still) requestAnimationFrame(loop); };
+    sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
+    new IntersectionObserver(e => { const was = on; on = e[0].isIntersecting; if (on && !was) requestAnimationFrame(loop); }).observe(sec);
+  }
 })();
 </script>
 
