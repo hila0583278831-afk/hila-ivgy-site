@@ -44,10 +44,10 @@ a{color:#FFFFFF}a:hover{color:#E9D9FF}
 .hb-talk:hover,.hb-go:hover{background:#FF00FF;color:#fff}
 .hb-menu:hover{background:#F1ECFF}
 @media (max-width:480px){.hb-go{display:none}.hbtns{--h:44px}.hb-talk{padding:0 20px;font-size:16px}}
-/* header 1:1 with the hero page of the design (1920 × 1080 units, same --u as the hero):
+/* header 1:1 with the hero page of the design (1920 × 1080 units, same --u as the hero, and centred with it on wide screens):
    logo at x 124 (lined up with the badge), buttons ending at x 1788.5 (lined up with the copy), top 51.3;
    menu = white leaf with a square bottom-right corner, "שנדבר?" = white pill, then a pink leaf with a square bottom-left corner */
-.site-head{--u:max(.72px,min(calc(100vw / 1920),calc(100svh / 1080)));top:calc(51.3 * var(--u));left:calc(124 * var(--u));right:calc(131.5 * var(--u));align-items:flex-end}
+.site-head{--u:max(.72px,min(calc(100vw / 1920),calc(100svh / 1080)));top:calc(51.3 * var(--u));left:calc(50% - 836 * var(--u));right:calc(50% - 828.5 * var(--u));align-items:flex-end}
 .site-head .brand img{width:calc(282 * var(--u));height:auto;margin-bottom:calc(.4 * var(--u))}
 .hbtns{gap:0}
 .hb{box-shadow:none}
@@ -119,8 +119,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 @keyframes hBreath{0%,100%{--bs:1}50%{--bs:1.045}}
 @property --bs{syntax:"<number>";inherits:false;initial-value:1}
 .h-box{position:absolute;top:50%;height:calc(1080 * var(--u));transform:translateY(-50%);z-index:1}
-.h-left{left:0;width:calc(1040 * var(--u))}
-.h-right{right:0;width:calc(880 * var(--u))}
+.h-left{left:calc(50% - 960 * var(--u));width:calc(1040 * var(--u))}
+.h-right{right:calc(50% - 960 * var(--u));width:calc(880 * var(--u))}
 .h-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .h-box text{font-kerning:normal}
 /* glass sculpture (frame 334,316 – 638 × 638) */
@@ -156,7 +156,7 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 @media (max-width:700px){
   .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:88px 0 28px}
   .h-bg{background-size:auto 70svh;background-position:center top}
-  .h-box{position:relative;top:auto;transform:none;flex:none}
+  .h-box{position:relative;top:auto;transform:none;flex:none}.h-left{left:0}.h-right{right:0}
   .h-right{order:1;--u:calc((100vw - 40px) / 710);margin:calc(-185 * var(--u)) calc(20px - 127 * var(--u)) calc(-80 * var(--u)) auto}
   .h-left{order:2;--u:calc(100vw / 820);margin:calc(-250 * var(--u)) 0 calc(-60 * var(--u)) calc(50vw - 653 * var(--u));height:calc(1000 * var(--u))}
   .h-badge{left:calc(400 * var(--u));top:calc(845 * var(--u))}
