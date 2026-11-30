@@ -376,7 +376,22 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .pcell .pnum{font-size:92px;top:-.34em;left:.12em}}
 
 
-/* ---------- under WORKS: 3D project gallery around the avatar ---------- */
+/* ---------- under PROJECTS: drifting wall of project screens ---------- */
+/* the section starts in the colour the Projects net ends in, and melts into the dark sections below */
+.dw-sec{position:relative;background:linear-gradient(180deg,#12022C 0%,#12022C 70%,rgba(18,2,44,0) 100%)}
+.dw{position:relative;height:100vh;min-height:560px;overflow:hidden;perspective:1200px;perspective-origin:50% 50%;
+  -webkit-mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 80% 84% at 50% 46%,#000 40%,transparent 100%)}
+.dw-plane{position:absolute;top:50%;left:50%;display:flex;transform-style:preserve-3d;will-change:transform;
+  transform:translate(-50%,-50%) scale(1.18) rotateX(16deg) rotateY(-14deg) translateZ(-120px)}
+.dw-col{position:relative;width:calc(var(--tw) + var(--gap));transform-style:preserve-3d}
+.dw-track{display:flex;flex-direction:column;will-change:transform;transform-style:preserve-3d}
+.dw-tile{position:relative;display:block;height:calc(var(--th) + var(--gap));flex:none;outline:none;transform-style:preserve-3d}
+.dw-in{position:absolute;inset:calc(var(--gap) / 2);border-radius:14px;overflow:hidden;background:#140C24;opacity:.6;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(215,190,255,.25);transition:transform .42s cubic-bezier(.22,1,.36,1),opacity .42s cubic-bezier(.22,1,.36,1),box-shadow .42s}
+.dw-in::after{content:"";position:absolute;inset:0;background:#1D025F;opacity:.45;transition:opacity .42s}
+.dw-in img{display:block;width:100%;height:100%;object-fit:cover;user-select:none}
+.dw-tile.on .dw-in,.dw-tile:focus-visible .dw-in{opacity:1;transform:translateZ(64px);box-shadow:0 0 0 2px #F591F3,0 24px 60px -18px rgba(10,0,40,.8),0 0 40px rgba(245,145,243,.35)}
+.dw-tile.on .dw-in::after,.dw-tile:focus-visible .dw-in::after{opacity:0}/* ---------- under WORKS: 3D project gallery around the avatar ---------- */
 .pg3{position:relative;height:240vh}
 .pg-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective-origin:50% 42%;
   background:radial-gradient(55% 45% at 50% 46%,rgba(150,95,255,.28),transparent 72%),radial-gradient(40% 22% at 50% 84%,rgba(196,120,255,.2),transparent 70%);
@@ -774,109 +789,71 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     <p class="pj-all" id="pjAll"><a href="works.html">לכל העבודות והסיפורים שמאחוריהן <svg width="30" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
   </div>
 </section>
-<!-- under WORKS: a 3D project gallery – the avatar stands in the middle of a purple space and the real site screens
-     float around her on a gentle arc. Scroll moves the camera along the arc, the mouse tilts the space a little,
-     hover brings a screen forward, click opens it large with links to the live site / the project story. -->
-<section class="pg3" id="gallery3d" aria-label="תערוכת פרויקטים">
-  <div class="pg-stage" id="pgStage">
-    <div class="pg-space" id="pgSpace"><div class="pg-ring" id="pgRing"></div></div>
-    <div class="pg-floor" aria-hidden="true"></div>
-    <figure class="pg-ava" aria-hidden="true"><img src="assets/avatar-back.png" alt="" decoding="async"><video class="pg-swipe" muted loop playsinline preload="none" hidden></video></figure>
-  </div>
-</section>
-<div class="pg-lb" id="pgLb" role="dialog" aria-modal="true" aria-labelledby="pgLbT" hidden>
-  <div class="pg-lb-in">
-    <button class="pg-lb-x" type="button" aria-label="סגירה">×</button>
-    <img id="pgLbImg" alt="">
-    <div class="pg-lb-bar" dir="rtl"><h3 id="pgLbT"></h3><div class="pg-lb-btns"><a id="pgLbLive" class="pg-btn" target="_blank" rel="noopener">לאתר החי ↗</a><a id="pgLbStory" class="pg-btn ghost">הסיפור מאחורי הפרויקט</a></div></div>
-  </div>
-</div>
+<!-- under PROJECTS: a drifting wall of project screens (after React Bits' DriftWall, vanilla).
+     A tilted plane of columns that glide up and down in turns; the mouse tilts the wall a little,
+     hovering a screen stops its column and lifts the screen toward you, clicking opens the project. -->
+<section class="dw-sec" id="driftWall" aria-label="קיר פרויקטים"><div class="dw">
+  <div class="dw-plane" id="dwPlane"></div>
+</div></section>
 <script>
 (() => {
-  const sec = document.getElementById('gallery3d'), stage = document.getElementById('pgStage'), space = document.getElementById('pgSpace'), ring = document.getElementById('pgRing');
-  // the avatar browses the screens: a looping clip of her swiping (transparent webm); Safari keeps the still image
-  {
-    const fig = document.querySelector('.pg-ava'), v = fig.querySelector('video');
-    const apple = /Apple/.test(navigator.vendor) || /iPhone|iPad/.test(navigator.userAgent);
-    if (!apple && !matchMedia('(prefers-reduced-motion: reduce)').matches && v.canPlayType('video/webm; codecs="vp9"')) {
-      v.src = 'assets/avatar-swipe.webm'; v.hidden = false;
-      v.addEventListener('playing', () => fig.classList.add('moving'), { once: true });
-      new IntersectionObserver(e => { e[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .1 }).observe(fig);
-    }
-  }
-  const P = {
-    avney: { name: 'אבני הכתר', url: 'https://hila0583278831-afk.github.io/avney-haketer-site/' },
-    hapisga: { name: 'הפסגה', url: 'https://hila0583278831-afk.github.io/hapisga-site/' },
-    event: { name: 'אירוע חד פעמי' }, vortex: { name: 'VORTEX' }, biscotti: { name: 'Biscotti' },
-    infinity: { name: 'Infinity Cruises' }, ravitz: { name: 'RAVITZ – ניהול נכסים' }
-  };
-  // the home page of each site (whole first screen, nothing cut), twice round the arc
-  const HOME = [['in-hapisga-1.jpg', 'hapisga'], ['home-avney.jpg', 'avney'], ['in-vortex-0.jpg', 'vortex'], ['in-event-0.jpg', 'event'],
-                ['home-biscotti.jpg', 'biscotti'], ['home-infinity.jpg', 'infinity'], ['home-ravitz.jpg', 'ravitz']];
-  const SH = [...HOME, ...HOME];  const cards = SH.map(([img, id], i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'pg-card';
-    b.style.backgroundImage = `url(assets/shots/${img})`; b.setAttribute('aria-label', `${P[id].name} – פתיחה בתצוגה גדולה`);
-    ring.appendChild(b);
-    const c = { b, img, id, hov: 0, hv: false, lift: (i % 3 - 1) * .16, ph: i * 1.7 };
-    b.addEventListener('pointerenter', () => c.hv = true); b.addEventListener('pointerleave', () => c.hv = false);
-    b.addEventListener('focus', () => c.hv = true); b.addEventListener('blur', () => c.hv = false);
-    b.addEventListener('click', () => open(c));
-    return c;
-  });
-  let W, H, R, cw, ch, step, span, phone;
-  function layout() {
-    W = stage.clientWidth; H = stage.clientHeight; phone = W < 700;
-    cw = phone ? W * .74 : Math.min(W * .2, 420); ch = cw / 1.72;   // home-page proportions
-    R = phone ? W * 1.9 : W * .62;                                   // the arc's radius around the avatar
-    step = (cw * 1.12) / R; span = cards.length * step;
-    stage.style.perspective = Math.round(phone ? W * 1.5 : W * .7) + 'px';
-    cards.forEach(c => { c.b.style.width = cw + 'px'; c.b.style.height = ch + 'px'; c.b.style.marginLeft = -cw / 2 + 'px'; c.b.style.marginTop = -ch / 2 + 'px'; });
-  }
-  layout(); addEventListener('resize', layout);
-  // mouse: the space tilts a little towards the pointer
-  let mx = 0, my = 0, tmx = 0, tmy = 0;
-  stage.addEventListener('pointermove', e => { const r = stage.getBoundingClientRect(); tmx = (e.clientX - r.left) / r.width - .5; tmy = (e.clientY - r.top) / r.height - .5; });
-  stage.addEventListener('pointerleave', () => { tmx = 0; tmy = 0; });
+  const sec = document.getElementById('driftWall'), plane = document.getElementById('dwPlane');
+  // home pages and inner pages of every site (TROLIST and RAVITZ only with their approved hero images)
+  const S = (f, id) => ({ src: 'assets/' + f, id });
+  const ITEMS = [S('shots/hapisga.webp', 'hapisga'), S('shots/in-avney-1.jpg', 'avney'), S('works/ravitz-d.jpg', 'ravitz'), S('shots/event.webp', 'event'),
+    S('shots/vortex.webp', 'vortex'), S('shots/in-hapisga-2.jpg', 'hapisga'), S('shots/home-biscotti.jpg', 'biscotti'), S('works/trolist-d.jpg', 'trolist'),
+    S('shots/avney.webp', 'avney'), S('shots/in-event-2.jpg', 'event'), S('shots/in-vortex-0.jpg', 'vortex'), S('shots/in-hapisga-4.jpg', 'hapisga'),
+    S('shots/biscotti.webp', 'biscotti'), S('shots/in-avney-3.jpg', 'avney'), S('shots/in-event-0.jpg', 'event'), S('shots/home-infinity.jpg', 'infinity'),
+    S('shots/in-hapisga-1.jpg', 'hapisga'), S('shots/in-vortex-b.jpg', 'vortex'), S('shots/home-avney.jpg', 'avney'), S('shots/in-hapisga-6.jpg', 'hapisga')];
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const clamp = v => Math.min(1, Math.max(0, v));
-  let cam = null, vis = false, t0 = performance.now();
-  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) requestAnimationFrame(frame); }).observe(stage);
+  let cols = [], hotCol = -1, px = 0, py = 0, tx = 0, ty = 0, seen = false, last = 0, loaded = false;
+  function build() {
+    const phone = innerWidth < 700, n = phone ? 3 : 5;
+    const tw = phone ? Math.min(innerWidth * .52, 240) : Math.min(innerWidth * .2, 340), th = tw * 2 / 3, gap = phone ? 12 : 20;
+    sec.style.setProperty('--tw', tw + 'px'); sec.style.setProperty('--th', th + 'px'); sec.style.setProperty('--gap', gap + 'px');
+    plane.textContent = ''; cols = [];
+    for (let c = 0; c < n; c++) {
+      const list = ITEMS.filter((_, i) => i % n === c);
+      const col = document.createElement('div'); col.className = 'dw-col';
+      const track = document.createElement('div'); track.className = 'dw-track';
+      const copyH = list.length * (th + gap), copies = Math.max(2, Math.ceil(innerHeight * 1.8 / copyH) + 1);
+      for (let k = 0; k < copies; k++) list.forEach(it => {
+        const a = document.createElement('a'); a.className = 'dw-tile'; a.href = 'project.html?id=' + it.id; a.dataset.col = c;
+        if (k) { a.tabIndex = -1; a.setAttribute('aria-hidden', 'true'); }
+        a.innerHTML = `<span class="dw-in"><img data-src="${it.src}" alt="${k ? '' : 'פרויקט – ' + it.id}" decoding="async" draggable="false"></span>`;
+        track.appendChild(a);
+      });
+      col.appendChild(track); plane.appendChild(col);
+      const f = 1 + .45 * ((((c * .618034) + .35) % 1) * 2 - 1);
+      cols.push({ track, copyH, off: copyH * ((c * .37) % 1), v: 0, base: 42 * f * (c % 2 ? -1 : 1) });
+    }
+    if (loaded) load();
+  }
+  // the screens load once the wall comes near (lazy loading does not fire reliably inside the tilted 3D plane)
+  const load = () => { loaded = true; plane.querySelectorAll('img[data-src]').forEach(im => { im.src = im.dataset.src; im.removeAttribute('data-src'); }); };
+  new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '800px 0px' }).observe(sec);
+  build();
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  sec.addEventListener('pointermove', e => {
+    const r = sec.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5;
+    const tile = e.target.closest && e.target.closest('.dw-tile');
+    sec.querySelectorAll('.dw-tile.on').forEach(t => t !== tile && t.classList.remove('on'));
+    if (tile) { tile.classList.add('on'); hotCol = +tile.dataset.col; } else hotCol = -1;
+  });
+  sec.addEventListener('pointerleave', () => { tx = ty = 0; hotCol = -1; sec.querySelectorAll('.dw-tile.on').forEach(t => t.classList.remove('on')); });
   function frame(now) {
-    const t = (now - t0) / 1000, r = sec.getBoundingClientRect();
-    const p = clamp(-r.top / Math.max(1, r.height - innerHeight));      // scroll: the camera travels along the arc
-    const target = (p - .5) * (span - step * 4);
-    cam = cam === null ? target : cam + (target - cam) * .08;
-    mx += (tmx - mx) * .06; my += (tmy - my) * .06;
-    space.style.transform = `rotateX(${(-my * 4).toFixed(3)}deg) rotateY(${(mx * 6).toFixed(3)}deg)`;
-    cards.forEach((c, i) => {
-      let a = i * step - span / 2 + step / 2 - cam;
-      a = ((a + span / 2) % span + span) % span - span / 2;               // wrap around
-      c.hov += ((c.hv ? 1 : 0) - c.hov) * .15;
-      const bob = still ? 0 : Math.sin(t * .6 + c.ph) * ch * .03;         // a slow, small float
-      const x = Math.sin(a) * R * (phone ? .4 : 1), z = (1 - Math.cos(a)) * R * .45 + c.hov * cw * .35;
-      const y = c.lift * ch * (phone ? .5 : 1) - ch * .38 + bob;
-      c.b.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${(-a * .92).toFixed(4)}rad) scale(${(1 + c.hov * .06).toFixed(3)})`;
-      const lim = phone ? .26 : .64;                                     // only screens that fit fully on the screen are shown
-      const op = Math.max(0, Math.min(1, (lim - Math.abs(a)) / (phone ? .18 : .12)));   // phone: one screen at a time, cross-fading
-      c.b.style.opacity = op.toFixed(3); c.b.style.visibility = op > 0 ? 'visible' : 'hidden';
-      c.b.classList.toggle('hot', c.hov > .5);
+    const dt = Math.min(.05, last ? (now - last) / 1000 : 1 / 60); last = now;
+    px += (tx * 4.8 - px) * (1 - Math.exp(-dt / .12)); py += (-ty * 4.8 - py) * (1 - Math.exp(-dt / .12));
+    plane.style.transform = `translate(-50%,-50%) scale(1.18) rotateX(${(16 + py).toFixed(2)}deg) rotateY(${(-14 + px).toFixed(2)}deg) translateZ(-120px)`;
+    if (!still) cols.forEach((o, c) => {
+      const target = c === hotCol ? 0 : o.base;
+      o.v += (target - o.v) * (1 - Math.exp(-dt / (target === 0 ? .16 : .28)));
+      o.off = ((o.off + o.v * dt) % o.copyH + o.copyH) % o.copyH;
+      o.track.style.transform = `translate3d(0,${(-o.off).toFixed(1)}px,0)`;
     });
-    if (vis) requestAnimationFrame(frame);
+    if (seen) requestAnimationFrame(frame); else last = 0;
   }
-  // large view
-  const lb = document.getElementById('pgLb'), li = document.getElementById('pgLbImg'), lt = document.getElementById('pgLbT'),
-        live = document.getElementById('pgLbLive'), story = document.getElementById('pgLbStory');
-  let back = null;
-  function open(c) {
-    back = c.b; const pr = P[c.id];
-    li.src = `assets/shots/${c.img}`; li.alt = `צילום מסך מהאתר ${pr.name}`; lt.textContent = pr.name;
-    live.hidden = !pr.url; if (pr.url) live.href = pr.url;
-    story.href = `project.html?id=${c.id}`;
-    lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.pg-lb-x').focus();
-  }
-  function close() { lb.hidden = true; document.body.style.overflow = ''; back && back.focus(); }
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.pg-lb-x')) close(); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && !lb.hidden) close(); });
+  new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(frame); }).observe(sec);
 })();
 </script><section class="brand" id="branding" aria-labelledby="brandTitle">
   <i class="tick" aria-hidden="true"></i>
