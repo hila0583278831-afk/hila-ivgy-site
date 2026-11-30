@@ -191,7 +191,33 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .reel .rwhite{position:absolute;inset:0;background:#fff;opacity:0;will-change:opacity,transform}
 .reel .rwhite svg{display:block;width:100%;height:100%}
 .reel .rwhite svg g{will-change:opacity,transform}
-/* ---------- WORKS (after shifragernetz.com) — sizes in 1920-wide design units ---------- */
+/* ---------- PROJECTS – 1:1 from the InDesign page (1920 × 1080): flipped wire-mesh background, faint "Projects",
+   a 1246 × 691.5 rounded slot (r 120) where the project screens rise one after another, behind the pink "פרוייקטים" ---------- */
+.pj{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;height:calc(var(--n,7) * 85svh + 100svh);background:#1D025F}
+.pj-stage{position:sticky;top:0;height:100svh;overflow:hidden;isolation:isolate}
+.pj-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+.pj-box{position:absolute;left:50%;top:50%;width:calc(1920 * var(--u));height:calc(1080 * var(--u));transform:translate(-50%,-50%)}
+.pj-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pj-back{z-index:0}.pj-front{z-index:2}
+.pj-slot{position:absolute;left:calc(337 * var(--u));top:calc(278 * var(--u));width:calc(1246 * var(--u));height:calc(691.5 * var(--u));z-index:1}
+.pj-card{position:absolute;inset:0;display:block;border-radius:calc(120 * var(--u));overflow:hidden;background:#fff;text-decoration:none;color:#fff;
+  will-change:transform;box-shadow:0 calc(50 * var(--u)) calc(100 * var(--u)) calc(-30 * var(--u)) rgba(10,0,40,.7)}
+.pj-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.pj-card:hover img{transform:scale(1.03)}
+.pj-cap{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;direction:rtl;
+  padding:calc(60 * var(--u)) calc(110 * var(--u)) calc(56 * var(--u));background:linear-gradient(180deg,rgba(20,4,60,0),rgba(20,4,60,.85) 65%);opacity:var(--cap,1)}
+.pj-cap h3{margin:0;font:600 calc(60 * var(--u))/1 "Lia Element",sans-serif;white-space:nowrap}
+.pj-cap p{margin:0;font:400 calc(26 * var(--u))/1.35 "Ping HL",var(--body);color:rgba(255,255,255,.85);text-align:left}
+.pj-all{position:absolute;left:50%;bottom:calc(34 * var(--u));transform:translateX(-50%);z-index:3;margin:0;opacity:var(--end,0);pointer-events:none;transition:opacity .4s}
+.pj-all.on{pointer-events:auto}
+.pj-all a{display:inline-flex;align-items:center;gap:12px;height:calc(64 * var(--u));min-height:44px;padding:0 calc(40 * var(--u));border-radius:999px;background:#fff;color:#8E359E;
+  text-decoration:none;font:500 max(15px,calc(26 * var(--u)))/1 "Ping HL",var(--body);letter-spacing:-.03em;white-space:nowrap;transition:background .3s,color .3s}
+.pj-all a:hover{background:#F591F3;color:#fff}
+@media (max-width:700px){
+  .pj{--u:calc(100vw / 1330)}
+  #pjEn{transform:translateX(250px)}#pjHe{transform:translateX(-275px)}   /* (svg user units) pull both words into the narrow view */
+  .pj-cap{padding:calc(40 * var(--u)) calc(80 * var(--u))}.pj-cap h3{font-size:calc(80 * var(--u))}.pj-cap p{display:none}
+}/* ---------- WORKS (after shifragernetz.com) — sizes in 1920-wide design units ---------- */
 /* soft purple gradient fading out of the near-black above and into the purple About section below, with a faint grain */
 .works{--u:calc(100vw/1920);position:relative;isolation:isolate;
   background:radial-gradient(55% 24% at 50% 30%,rgba(108,72,236,.30),transparent 70%),
@@ -759,12 +785,17 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
 })();
 </script>
 
-<section class="works" id="works-list" aria-labelledby="worksTitle">
-  <div class="seam" aria-hidden="true"></div>
-  <i class="tick" aria-hidden="true"></i>
-  <h2 class="wk" id="worksTitle" lang="en">WORKS</h2>
-  <div class="wcards" id="wcards" dir="rtl"></div>
-  <p class="to-page"><a class="to-btn" href="works.html">לכל העבודות והסיפורים שמאחוריהן <svg width="34" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
+<section class="pj" id="works-list" aria-labelledby="pjTitle">
+  <div class="pj-stage">
+    <div class="pj-bg" aria-hidden="true"></div>
+    <div class="pj-box">
+      <svg class="pj-back" viewBox="0 0 1920 1080" aria-hidden="true"><text id="pjEn" x="56" y="341.4" font-family="Lia Element, sans-serif" font-weight="600" font-size="320.93" letter-spacing="-16" fill="#EDC5DF" fill-opacity=".12">Projects</text></svg>
+      <div class="pj-slot" id="pjSlot" dir="rtl"></div>
+      <svg class="pj-front" viewBox="0 0 1920 1080" aria-hidden="true"><text id="pjHe" x="1881.8" y="398.8" font-family="Lia Element, sans-serif" font-weight="600" font-size="270.08" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">פרוייקטים</text></svg>
+      <h2 class="sr" id="pjTitle">פרוייקטים</h2>
+    </div>
+    <p class="pj-all" id="pjAll"><a href="works.html">לכל העבודות והסיפורים שמאחוריהן <svg width="30" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
+  </div>
 </section>
 <!-- under WORKS: a 3D project gallery – the avatar stands in the middle of a purple space and the real site screens
      float around her on a gentle arc. Scroll moves the camera along the arc, the mouse tilts the space a little,
@@ -965,31 +996,39 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
 });
 </script>
 <script>
-/* WORKS (after chayafogel.co.il): the giant WORKS stays in the middle of the screen while the project cards roll up
-   over it one after another – each card grows to full size as it reaches the centre and eases back as it leaves. */
+/* PROJECTS: the stage stays pinned while the project screens rise one after another from below, through the rounded
+   slot and on up behind the pink "פרוייקטים" – each one grows to full size as it settles in the slot. */
 (() => {
-  const box = document.getElementById('wcards');
+  const sec = document.getElementById('works-list'), slot = document.getElementById('pjSlot'), all = document.getElementById('pjAll');
   const W = [['ravitz', 'RAVITZ ניהול נכסים', 'ניהול נכסים יוקרתי בירושלים'], ['trolist', 'TROLIST', 'מדבקה חכמה לכבודה · בקרוב'],
              ['hapisga', 'הפסגה', 'מגדל מגורים יוקרתי על קו המים'], ['avney', 'אבני הכתר', 'יזמות ושיווק נדל״ן בירושלים'],
              ['event', 'אירוע חד פעמי', 'כל מה שצריך לשולחן מושלם'], ['biscotti', 'Biscotti', 'מאפים ועוגות בוטיק'], ['vortex', 'VORTEX', 'חוויות מוטורספורט']];
-  box.innerHTML = W.map(([id, name, short]) =>
-    `<a class="wcard" href="project.html?id=${id}"><img src="assets/works/${id}-d.jpg" alt="עיצוב ובניית האתר – ${name}" loading="lazy" decoding="async">` +
-    `<div class="wcap"><h3>${name}</h3><p>${short}</p></div></a>`).join('');
-  const cards = [...box.children];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  slot.innerHTML = W.map(([id, name, short]) =>
+    `<a class="pj-card" href="project.html?id=${id}"><img src="assets/works/${id}-d.jpg" alt="עיצוב ובניית האתר – ${name}" loading="lazy" decoding="async">` +
+    `<div class="pj-cap"><h3>${name}</h3><p>${short}</p></div></a>`).join('');
+  const cards = [...slot.children], N = cards.length;
+  sec.style.setProperty('--n', N);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let queued = false;
-  const tick = () => {
+  function render() {
     queued = false;
-    const vh = innerHeight;
-    cards.forEach(c => {
-      const r = c.getBoundingClientRect(), d = (r.top + r.height / 2 - vh / 2) / vh;      // -0.5 … 0.5 while centred
-      const k = Math.max(0, 1 - Math.abs(d) * 1.25);
-      c.style.transform = `scale(${(.84 + .16 * k).toFixed(4)})`;
-      c.style.setProperty('--cap', Math.min(1, k * 1.6).toFixed(3));
+    const r = sec.getBoundingClientRect(), span = sec.offsetHeight - innerHeight;
+    const t = clamp(-r.top / span);                                  // 0 … 1 through the pinned stretch
+    const p = still ? 0 : -0.85 + t * (N - 1 + 0.85 + 0.15);         // which card sits in the slot (fractional)
+    const pitch = slot.offsetHeight * 1.18;
+    cards.forEach((c, i) => {
+      const d = i - p, k = clamp(1 - Math.abs(d));
+      c.style.transform = `translate3d(0,${(d * pitch).toFixed(1)}px,0) scale(${(.86 + .14 * k).toFixed(4)})`;
+      c.style.setProperty('--cap', clamp(k * 1.6).toFixed(3));
+      c.style.visibility = Math.abs(d) > 2.2 ? 'hidden' : 'visible';
+      c.style.zIndex = 10 - Math.round(Math.abs(d));
     });
-  };
-  const q = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); tick();
+    const end = clamp((t - .9) / .08);
+    all.style.setProperty('--end', end.toFixed(3)); all.classList.toggle('on', end > .5);
+  }
+  const q = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
+  addEventListener('scroll', q, { passive: true }); addEventListener('resize', q); render();
 })();
 </script>
 
