@@ -322,9 +322,11 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .bwall .bcard:hover{filter:none;transform:scale(1.03);box-shadow:0 0 0 2px #F591F3,0 0 50px rgba(245,145,243,.45);z-index:2}
 .bwall .bcard:hover img{transform:scale(1.06)}
 .br-all{position:absolute;left:50%;bottom:calc(30 * var(--u) + 10px);transform:translateX(-50%);z-index:3;margin:0}
-.br-all a{display:inline-flex;align-items:center;gap:12px;height:max(44px,calc(64 * var(--u)));padding:0 max(22px,calc(40 * var(--u)));border-radius:999px;background:#fff;color:#8E359E;
-  text-decoration:none;font:500 max(15px,calc(26 * var(--u)))/1 "Ping HL",var(--body);letter-spacing:-.03em;white-space:nowrap;box-shadow:0 14px 40px -12px rgba(10,0,40,.6);transition:background .3s,color .3s}
-.br-all a:hover{background:#F591F3;color:#fff}
+/* a quiet glass pill: thin lilac line, no arrow */
+.br-all a{display:inline-flex;align-items:center;height:max(40px,calc(52 * var(--u)));padding:0 max(20px,calc(32 * var(--u)));border-radius:999px;
+  background:rgba(255,255,255,.08);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(245,189,255,.7);
+  text-decoration:none;font:400 max(14px,calc(22 * var(--u)))/1 "Ping HL",var(--body);letter-spacing:-.02em;white-space:nowrap;transition:background .3s,color .3s,box-shadow .3s}
+.br-all a:hover{background:rgba(245,145,243,.22);box-shadow:inset 0 0 0 1px #F591F3}
 /* phones: zoom in on the middle three columns; the two words are pulled into view */
 @media (max-width:700px){
   .br{--u:calc(100vw / 1050);height:max(100svh,640px)}
@@ -877,7 +879,7 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
     <h2 class="sr" id="brandTitle">מיתוג</h2>
     <div class="bwall" id="bwall" aria-label="עבודות מיתוג"></div>
   </div>
-  <p class="br-all"><a href="branding.html">לכל עבודות המיתוג <svg width="30" height="10" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="2.8" aria-hidden="true"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a></p>
+  <p class="br-all"><a href="branding.html">לכל עבודות המיתוג</a></p>
 </section>
 <script>
 /* BRANDING wall: the same pieces as before, now in the design's five columns of equal rounded frames.
