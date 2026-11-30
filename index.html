@@ -80,36 +80,61 @@ body.menu-open .wa-float,body.menu-open .a11y-ui{opacity:0;pointer-events:none}
 .menu-dim{position:fixed;inset:0;z-index:49;background:rgba(10,4,30,.35);opacity:0;pointer-events:none;transition:opacity .5s}
 body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 
-/* ---------- hero (full screen) ---------- */
-/* sized by width (2576:1449) so the 8-column leaf grid continues 1:1 into the next section */
-.hero{position:relative;width:100%;aspect-ratio:2576/1449;overflow:hidden;background-color:#5C2696;font-family:'Lia Element',sans-serif}
-@media (max-width:700px){.hero{aspect-ratio:auto;height:100svh;min-height:540px;max-height:900px}}
-/* call to action under the headline (placed by the hero script right under the last line) */
-.hero-cta{position:absolute;left:50%;top:var(--cta-y,72%);z-index:4;transform:translateX(-50%);display:inline-flex;align-items:center;gap:14px;
-  padding:16px 34px;border-radius:999px;background:#fff;color:#2A1460;text-decoration:none;white-space:nowrap;
-  font-family:'Lia Element',sans-serif;font-weight:600;font-size:clamp(16px,1.15vw,20px);box-shadow:0 14px 40px rgba(20,6,50,.35);
-  transition:background .25s,color .25s,transform .25s}
-.hero-cta:hover{background:#FF00FF;color:#fff;transform:translateX(-50%) translateY(-2px)}
-.hero-cta span{font-size:1.2em;line-height:1}
-/* two project mockups resting in the lower corners of the visible hero, floating softly */
-.hero-mock{position:absolute;z-index:3;margin:0;width:min(25vw,520px);top:calc(var(--hero-vis,100%) - min(25vw,520px) * .5);pointer-events:none;
-  filter:drop-shadow(0 30px 40px rgba(20,6,50,.5));animation:heroFloat 7s ease-in-out infinite}
-.hero-mock img{display:block;width:100%;height:auto}
-.hero-mock.l{left:-3vw;--r:6deg}.hero-mock.r{right:-3vw;--r:-6deg;animation-delay:-3.5s}
-@keyframes heroFloat{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-14px)}}
-@media (max-width:700px){.hero-mock{width:52vw;top:auto;bottom:-6vw}.hero-mock.l{left:-12vw}.hero-mock.r{right:-12vw}.hero-cta{padding:14px 28px}}
-@media (prefers-reduced-motion:reduce){.hero-mock{animation:none;transform:rotate(var(--r))}}
-/* passage gallery: a tunnel of project screens the visitor glides through, behind the headline */
-.tunnel{position:absolute;left:0;right:0;top:0;height:var(--hero-vis,100%);z-index:1;overflow:hidden;perspective:var(--tn-p,900px);pointer-events:none}
-.tn-world{position:absolute;left:50%;top:var(--tn-cy,44%);width:0;height:0;transform-style:preserve-3d}
-.tn-card{position:absolute;left:0;top:0;margin:0;backface-visibility:hidden;border-radius:10px;overflow:hidden;
-  background:#2A1650 center/cover no-repeat;box-shadow:0 0 0 1px rgba(200,170,255,.25),0 0 40px rgba(120,60,240,.35);will-change:transform,opacity}
-.tn-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,30,140,.18),rgba(30,10,70,.35))}
-/* the far end of the tunnel and the area right behind the words stay calm so the headline reads */
-.tn-shade{position:absolute;left:0;right:0;top:0;height:var(--hero-vis,100%);z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 44% 42% at 50% var(--tn-cy,44%),rgba(22,10,48,.9),rgba(22,10,48,.7) 45%,rgba(22,10,48,0) 100%),
-             linear-gradient(180deg,rgba(22,10,48,0) 75%,rgba(22,10,48,.55))}
-#hero svg > g[mask="url(#gmOut)"],#hero svg > use[mask="url(#gmIn)"]{display:none}
+/* ---------- HERO – built 1:1 from the InDesign page (1920 × 1080, "עיצוב לאתר החדש 27.11.26") ----------
+   One design unit = --u. The left half (STAND OUT, sculpture, badge) is pinned to the left edge and the copy to the
+   right edge, each in its own 1:1 box, so a 16:9 screen matches the page exactly and wider screens only open the middle. */
+@font-face{font-family:"Ping HL";src:url(assets/fonts/ping-hl-regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Ping HL";src:url(assets/fonts/ping-hl-medium.ttf) format("truetype");font-weight:500;font-display:swap}
+@font-face{font-family:"Ping HL";src:url(assets/fonts/ping-hl-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+.hero{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;height:100svh;min-height:520px;overflow:hidden;isolation:isolate;background:#2A0563}
+/* the wire-mesh background from the design; it breathes slowly and leans a little with the mouse */
+.h-bg{position:absolute;inset:-3%;z-index:0;background:#9421F6 url(assets/hero/hero-mesh.jpg) center top/cover no-repeat;
+  transform:translate3d(var(--bx,0),var(--by,0),0) scale(var(--bs,1));will-change:transform;animation:hBreath 14s ease-in-out infinite}
+@keyframes hBreath{0%,100%{--bs:1}50%{--bs:1.045}}
+@property --bs{syntax:"<number>";inherits:false;initial-value:1}
+.h-box{position:absolute;top:50%;height:calc(1080 * var(--u));transform:translateY(-50%);z-index:1}
+.h-left{left:0;width:calc(1040 * var(--u))}
+.h-right{right:0;width:calc(880 * var(--u))}
+.h-box>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.h-box text{font-kerning:normal}
+/* glass sculpture (frame 334,316 – 638 × 638) */
+.h-art{position:absolute;left:calc(334 * var(--u));top:calc(316 * var(--u));width:calc(638 * var(--u));height:calc(638 * var(--u));pointer-events:none;
+  transform:translate3d(var(--px,0),var(--py,0),0)}
+.h-art img{display:block;width:100%;height:100%;animation:hFloat 9s ease-in-out infinite;transform-origin:50% 55%}
+@keyframes hFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(calc(-18 * var(--u))) rotate(-2.5deg)}}
+/* buttons (white 1589.1 → 1784.4, outline 1293.9 → 1602.7; x below = from the left of the right box at 1040) */
+.h-b{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;
+  font:500 calc(29.44 * var(--u))/1 "Ping HL",var(--body);letter-spacing:-.05em;transition:background .35s,color .35s,transform .35s}
+.h-b1{left:calc(549.1 * var(--u));top:calc(923.6 * var(--u));padding-left:calc(12 * var(--u));width:calc(195.3 * var(--u));height:calc(72.5 * var(--u));
+  border-radius:calc(36.2 * var(--u));background:#fff;color:#8E359E;z-index:1}
+.h-b2{left:calc(253.9 * var(--u));top:calc(924.4 * var(--u));width:calc(308.8 * var(--u));height:calc(70.9 * var(--u));
+  border:calc(3 * var(--u)) solid #F591F3;border-radius:calc(35.4 * var(--u)) calc(35.4 * var(--u)) calc(35.4 * var(--u)) 0;color:#fff;z-index:2}
+.h-b1:hover{background:#F591F3;color:#fff;transform:translateY(-2px)}
+.h-b2:hover{background:rgba(245,145,243,.15);transform:translateY(-2px)}
+/* badge: white dot (Ø107.5 at 202.6, 916.6) ringed by text on a 70.3 radius path */
+.h-badge{position:absolute;left:calc(102.6 * var(--u));top:calc(816.6 * var(--u));width:calc(200 * var(--u));height:calc(200 * var(--u));display:block;border-radius:50%}
+.h-badge svg{display:block;width:100%;height:100%;overflow:visible}
+.h-badge .ring{transform-origin:100px 100px;animation:hSpin 20s linear infinite}
+.h-badge .dot{transform-origin:100px 100px;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.h-badge:hover .dot{transform:scale(1.12)}
+@keyframes hSpin{to{transform:rotate(360deg)}}
+/* entrance */
+.h-in{animation:hUp 1s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box}
+@keyframes hUp{from{opacity:0;transform:translateY(calc(36 * var(--u)))}}
+.h-art{animation:hPop 1.4s cubic-bezier(.2,.8,.2,1) .1s both}
+@keyframes hPop{from{opacity:0;scale:.85}}
+.h-stand{animation:hFade 2s ease .2s both}
+@keyframes hFade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero *{animation:none!important}}
+/* phones: the copy first (its 1083 → 1793 span fills the width), then the sculpture centred under it with the badge */
+@media (max-width:700px){
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;padding:88px 0 28px}
+  .h-bg{background-size:auto 70svh;background-position:center top}
+  .h-box{position:relative;top:auto;transform:none;flex:none}
+  .h-right{order:1;--u:calc((100vw - 40px) / 710);margin:calc(-185 * var(--u)) calc(20px - 127 * var(--u)) calc(-80 * var(--u)) auto}
+  .h-left{order:2;--u:calc(100vw / 820);margin:calc(-250 * var(--u)) 0 calc(-60 * var(--u)) calc(50vw - 653 * var(--u));height:calc(1000 * var(--u))}
+  .h-badge{left:calc(400 * var(--u));top:calc(845 * var(--u))}
+}.h-b.h-in{animation-fill-mode:backwards}
 
 /* ---------- projects wall (after tsivia.com's reel): cards fly in one by one and lock into a tilted grid ---------- */
 .reel{position:relative;height:620vh}
@@ -118,11 +143,11 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .wwrap>.waves{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .wwrap>.waves>div{position:sticky;top:0;height:100vh}
 /* lead-in: the hero background mirrored at the seam fades to near-black gray, and the hero's 10 column lines run on */
-.reel::before{content:"";position:absolute;left:0;right:0;top:0;height:56.25vw;pointer-events:none;
-  background:url(assets/hero-bg.webp) center bottom/100% auto no-repeat;transform:scaleY(-1);
+.reel::before{content:"";position:absolute;left:0;right:0;top:0;height:max(56.25vw,90vh);pointer-events:none;
+  background:linear-gradient(180deg,#9421F6 0%,#6A12C6 18%,#3A0A70 38%,#1A0E2C 60%,#111113 80%);
   /* (flipped) its lower edge melts into the waves instead of ending in a hard line */
-  -webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 22%,#000 58%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.35) 22%,#000 58%)}
-.reel::after{content:"";position:absolute;left:0;right:0;top:0;height:56.25vw;pointer-events:none;
+  }
+.reel::after{content:"";position:absolute;left:0;right:0;top:0;height:max(56.25vw,90vh);pointer-events:none;
   background:linear-gradient(180deg,rgba(17,17,19,0) 0%,rgba(17,17,19,.6) 16%,rgba(17,17,19,.94) 34%,#111113 50%,rgba(17,17,19,0) 100%)}
 .lines{position:absolute;inset:0;z-index:1;pointer-events:none;
   background:repeating-linear-gradient(90deg,rgba(120,100,255,.85) 0 1.5px,transparent 1.5px 10%);
@@ -528,345 +553,58 @@ html[data-a11y-size="3"] :is(p,blockquote,label,h3,.ct-nav a,.ct-links a,.menu-l
   addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); btn.focus(); } });
 })();
 </script>
-<section class="hero hero-bg" id="hero" dir="ltr" tabindex="-1">
-<h1 class="sr" dir="rtl">הילה איבגי – בניית אתרים, עיצוב אתרים ומיתוג לעסקים. אין הזדמנות שנייה לרושם ראשוני – בוא נבנה לך אתר ייחודי שישאיר רושם בלתי נשכח.</h1>
-<svg aria-hidden="true" viewBox="0 0 2576 1449" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%; display: block">
-<defs>
-<linearGradient id="gl" x1="0" y1="0" x2="2576" y2="1449" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4C3BE6" stop-opacity=".85"></stop><stop offset="1" stop-color="#8A4DF0" stop-opacity=".9"></stop></linearGradient>
-<linearGradient id="gs" x1="0" y1="0" x2="2576" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3A46EC"></stop><stop offset=".5" stop-color="#4A43EA"></stop><stop offset="1" stop-color="#8E4CF2"></stop></linearGradient>
-<linearGradient id="heroHl" x1="0" y1="0" x2="2576" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF00FF"></stop><stop offset="1" stop-color="#FF7BF7"></stop></linearGradient>
-<linearGradient id="fade" x1="0" y1="925" x2="0" y2="1166" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".35" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#FFFFFF" stop-opacity=".42"></stop></linearGradient>
-</defs>
-<g class="hero-grid">
-<rect x="644.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M644.0,0.0 H829.0 A137,137 0 0 1 966.0,137.0 V289.8 H781.0 A137,137 0 0 1 644.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="966.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M966.0,0.0 H1151.0 A137,137 0 0 1 1288.0,137.0 V289.8 H1103.0 A137,137 0 0 1 966.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1288.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1288.0,0.0 H1473.0 A137,137 0 0 1 1610.0,137.0 V289.8 H1425.0 A137,137 0 0 1 1288.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1610.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1610.0,0.0 H1795.0 A137,137 0 0 1 1932.0,137.0 V289.8 H1747.0 A137,137 0 0 1 1610.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1932.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1932.0,0.0 H2117.0 A137,137 0 0 1 2254.0,137.0 V289.8 H2069.0 A137,137 0 0 1 1932.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="2254.0" y="0.0" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M2254.0,0.0 H2439.0 A137,137 0 0 1 2576.0,137.0 V289.8 H2391.0 A137,137 0 0 1 2254.0,152.8 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="0.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M0.0,289.8 H185.0 A137,137 0 0 1 322.0,426.8 V579.6 H137.0 A137,137 0 0 1 0.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="322.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M322.0,289.8 H507.0 A137,137 0 0 1 644.0,426.8 V579.6 H459.0 A137,137 0 0 1 322.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="644.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M644.0,289.8 H829.0 A137,137 0 0 1 966.0,426.8 V579.6 H781.0 A137,137 0 0 1 644.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="966.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M966.0,289.8 H1151.0 A137,137 0 0 1 1288.0,426.8 V579.6 H1103.0 A137,137 0 0 1 966.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1288.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1288.0,289.8 H1473.0 A137,137 0 0 1 1610.0,426.8 V579.6 H1425.0 A137,137 0 0 1 1288.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1610.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1610.0,289.8 H1795.0 A137,137 0 0 1 1932.0,426.8 V579.6 H1747.0 A137,137 0 0 1 1610.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1932.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1932.0,289.8 H2117.0 A137,137 0 0 1 2254.0,426.8 V579.6 H2069.0 A137,137 0 0 1 1932.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="2254.0" y="289.8" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M2254.0,289.8 H2439.0 A137,137 0 0 1 2576.0,426.8 V579.6 H2391.0 A137,137 0 0 1 2254.0,442.6 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="0.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M0.0,579.6 H185.0 A137,137 0 0 1 322.0,716.6 V869.4 H137.0 A137,137 0 0 1 0.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="322.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M322.0,579.6 H507.0 A137,137 0 0 1 644.0,716.6 V869.4 H459.0 A137,137 0 0 1 322.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="644.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M644.0,579.6 H829.0 A137,137 0 0 1 966.0,716.6 V869.4 H781.0 A137,137 0 0 1 644.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="966.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M966.0,579.6 H1151.0 A137,137 0 0 1 1288.0,716.6 V869.4 H1103.0 A137,137 0 0 1 966.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1288.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1288.0,579.6 H1473.0 A137,137 0 0 1 1610.0,716.6 V869.4 H1425.0 A137,137 0 0 1 1288.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1610.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1610.0,579.6 H1795.0 A137,137 0 0 1 1932.0,716.6 V869.4 H1747.0 A137,137 0 0 1 1610.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1932.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1932.0,579.6 H2117.0 A137,137 0 0 1 2254.0,716.6 V869.4 H2069.0 A137,137 0 0 1 1932.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="2254.0" y="579.6" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M2254.0,579.6 H2439.0 A137,137 0 0 1 2576.0,716.6 V869.4 H2391.0 A137,137 0 0 1 2254.0,732.4 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="0.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M0.0,869.4 H185.0 A137,137 0 0 1 322.0,1006.4 V1159.2 H137.0 A137,137 0 0 1 0.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="322.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M322.0,869.4 H507.0 A137,137 0 0 1 644.0,1006.4 V1159.2 H459.0 A137,137 0 0 1 322.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="644.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M644.0,869.4 H829.0 A137,137 0 0 1 966.0,1006.4 V1159.2 H781.0 A137,137 0 0 1 644.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="966.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M966.0,869.4 H1151.0 A137,137 0 0 1 1288.0,1006.4 V1159.2 H1103.0 A137,137 0 0 1 966.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1288.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1288.0,869.4 H1473.0 A137,137 0 0 1 1610.0,1006.4 V1159.2 H1425.0 A137,137 0 0 1 1288.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1610.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1610.0,869.4 H1795.0 A137,137 0 0 1 1932.0,1006.4 V1159.2 H1747.0 A137,137 0 0 1 1610.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1932.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1932.0,869.4 H2117.0 A137,137 0 0 1 2254.0,1006.4 V1159.2 H2069.0 A137,137 0 0 1 1932.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="2254.0" y="869.4" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M2254.0,869.4 H2439.0 A137,137 0 0 1 2576.0,1006.4 V1159.2 H2391.0 A137,137 0 0 1 2254.0,1022.2 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="0.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M0.0,1159.2 H185.0 A137,137 0 0 1 322.0,1296.2 V1449.0 H137.0 A137,137 0 0 1 0.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="322.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M322.0,1159.2 H507.0 A137,137 0 0 1 644.0,1296.2 V1449.0 H459.0 A137,137 0 0 1 322.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="644.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M644.0,1159.2 H829.0 A137,137 0 0 1 966.0,1296.2 V1449.0 H781.0 A137,137 0 0 1 644.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="966.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M966.0,1159.2 H1151.0 A137,137 0 0 1 1288.0,1296.2 V1449.0 H1103.0 A137,137 0 0 1 966.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1288.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1288.0,1159.2 H1473.0 A137,137 0 0 1 1610.0,1296.2 V1449.0 H1425.0 A137,137 0 0 1 1288.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1610.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1610.0,1159.2 H1795.0 A137,137 0 0 1 1932.0,1296.2 V1449.0 H1747.0 A137,137 0 0 1 1610.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="1932.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M1932.0,1159.2 H2117.0 A137,137 0 0 1 2254.0,1296.2 V1449.0 H2069.0 A137,137 0 0 1 1932.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-<rect x="2254.0" y="1159.2" width="322" height="289.8" fill="none" stroke="url(#gl)" stroke-width="2.2"></rect>
-<path d="M2254.0,1159.2 H2439.0 A137,137 0 0 1 2576.0,1296.2 V1449.0 H2391.0 A137,137 0 0 1 2254.0,1312.0 Z" fill="none" stroke="url(#gs)" stroke-width="2.6"></path>
-</g>
-<g class="hero-type" id="heroType" font-family="Lia Element, sans-serif" font-weight="600" direction="rtl" text-anchor="middle">
-<text class="big" x="1288" y="540" font-size="230" fill="#FFFFFF">אין הזדמנות שניה</text>
-<text class="big" x="1288" y="752" font-size="230" fill="#FFFFFF">לרושם ראשוני</text>
-<text class="sub" x="1288" y="984" font-size="135" fill="#FFFFFF">בוא נבנה לך אתר ייחודי</text>
-<text class="sub" x="1288" y="1120" font-size="135" fill="#FFFFFF">שישאיר רושם בלתי נשכח</text></g>
-</svg>
-<div class="tunnel" id="tunnel" aria-hidden="true"><div class="tn-world"></div></div><div class="tn-shade" aria-hidden="true"></div>
-<a class="hero-cta" href="#contact" dir="rtl">בואו נבנה את האתר שלכם <span aria-hidden="true">&larr;</span></a>
+<section class="hero" id="hero" tabindex="-1">
+<div class="h-bg" id="hBg" aria-hidden="true"></div>
+<h1 class="sr">הילה איבגי – עיצוב ובניית אתרים ומיתוג לעסקים. יש עסקים שנראים טוב. ויש עסקים שאי אפשר לשכוח!</h1>
+<div class="h-box h-left">
+  <svg viewBox="0 0 1040 1080" aria-hidden="true">
+    <g class="h-stand" fill="rgb(245,189,255)" fill-opacity=".08" font-family="Lia Element, sans-serif" font-weight="600">
+      <text x="80" y="371.9" font-size="302.32" letter-spacing="-15.1">STAND</text>
+      <text x="80" y="597" font-size="311.18" letter-spacing="-15.6">OUT</text>
+    </g>
+  </svg>
+  <div class="h-art" id="hArt" aria-hidden="true"><img src="assets/hero/sculpture.png" alt="" width="1254" height="1254" fetchpriority="high" decoding="async"></div>
+  <a class="h-badge" href="#contact" aria-label="שנדבר – הופכת חזון עסקי לחוויה שנשארת">
+    <svg viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="hRing" d="M100,170.3 a70.3,70.3 0 1,1 0.01,0"/></defs>
+      <g class="ring"><text fill="#fff" font-family="Ping HL, sans-serif" font-weight="400" font-size="30"><textPath href="#hRing" startOffset="50%" text-anchor="middle">הופכת חזון עסקי לחוויה שנשארת</textPath></text></g>
+      <circle class="dot" cx="100" cy="100" r="53.75" fill="#fff"/>
+    </svg>
+  </a>
+</div>
+<div class="h-box h-right">
+  <svg viewBox="1040 0 880 1080" aria-hidden="true">
+    <g font-family="Lia Element, sans-serif" font-weight="600" font-size="133.74" letter-spacing="-1.34" direction="rtl" text-anchor="start">
+      <text class="h-in" x="1793" y="312.6" fill="#F591F3">יש עסקים</text>
+      <text class="h-in" x="1793" y="420" fill="#F591F3" style="animation-delay:.08s">שנראים טוב.</text>
+      <text class="h-in" x="1793" y="553.5" fill="#fff" style="animation-delay:.24s">ויש עסקים</text>
+      <text class="h-in" x="1793" y="660.9" fill="#fff" style="animation-delay:.32s">שאי אפשר</text>
+      <text class="h-in" x="1793" y="768.3" fill="#fff" style="animation-delay:.4s">לשכוח!</text>
+    </g>
+    <g font-family="Ping HL, sans-serif" font-size="40.18" letter-spacing="-2" direction="rtl" text-anchor="start" fill="#fff">
+      <text class="h-in" x="1784.4" y="849.6" font-weight="400" style="animation-delay:.52s">לא מספיק להיות טובים במה שאתם עושים.</text>
+      <text class="h-in" x="1784.4" y="890.5" font-weight="700" style="animation-delay:.58s">הגיע הזמן שגם יראו את זה</text>
+    </g>
+  </svg>
+  <p class="sr">לא מספיק להיות טובים במה שאתם עושים. הגיע הזמן שגם יראו את זה</p>
+  <a class="h-b h-b1 h-in" href="#works-list" style="animation-delay:.66s">לפרוייקטים</a>
+  <a class="h-b h-b2 h-in" href="#contact" style="animation-delay:.72s">לחצו כאן</a>
+</div>
 </section>
 <script>
-/* PASSAGE GALLERY – a tunnel of all the project screens. Four walls (left, right, floor, ceiling) are lined with
-   screenshots that keep sliding toward the viewer; scrolling speeds the ride up and the pointer steers the view a little.
-   (TROLIST and RAVITZ appear only with their approved hero images.) */
+/* HERO – the sculpture and the mesh lean toward the mouse (the float and the breathing are CSS) */
 (() => {
-  const tn = document.getElementById('tunnel'), world = tn.querySelector('.tn-world'), hero = document.getElementById('hero');
-  const IM = ['shots/hapisga.webp', 'shots/in-avney-1.jpg', 'works/trolist-d.jpg', 'shots/event.webp', 'shots/home-biscotti.jpg', 'shots/in-vortex-0.jpg',
-    'shots/home-infinity.jpg', 'works/ravitz-d.jpg', 'shots/in-hapisga-2.jpg', 'shots/avney.webp', 'shots/in-event-2.jpg', 'shots/vortex.webp',
-    'shots/biscotti.webp', 'shots/in-hapisga-4.jpg', 'shots/in-avney-3.jpg', 'shots/in-event-0.jpg', 'shots/home-avney.jpg', 'shots/in-vortex-b.jpg',
-    'shots/in-hapisga-1.jpg', 'shots/in-avney-5.jpg', 'shots/in-hapisga-6.jpg', 'shots/in-hapisga-3.jpg', 'shots/in-avney-2.jpg'].map(s => 'assets/' + s);
-  const ROWS = 7;                    // cards along each lane
-  // lanes: wall + offset across the wall (-1..1)
-  const LANES = [['l', -.5], ['l', .5], ['r', -.5], ['r', .5], ['b', -.5], ['b', .5], ['t', -.5], ['t', .5]];
-  const cards = []; let n = 0;
-  LANES.forEach(([w, o], li) => {
-    for (let k = 0; k < ROWS; k++) {
-      const el = document.createElement('div'); el.className = 'tn-card';
-      el.style.backgroundImage = `url("${IM[(n++ * 5 + li) % IM.length]}")`;
-      world.appendChild(el);
-      cards.push({ el, w, o, k: k + (li % 2) * .5 });
-    }
-  });
-  let W2, H2, D, L, P, cw, ch, fw;
-  function size() {
-    const r = tn.getBoundingClientRect(), phone = r.width < 700;
-    W2 = r.width / 2; H2 = r.height / 2;
-    P = Math.max(r.width, r.height) * (phone ? 1.1 : .75); tn.style.setProperty('--tn-p', P + 'px');
-    D = r.height * (phone ? .55 : .62);          // card length along the tunnel (side walls)
-    ch = H2 * .78;                               // side card height
-    fw = W2 * .78;                               // floor / ceiling card width
-    L = ROWS * D * 1.18;                         // one full lap of a lane
-    cards.forEach(c => {
-      const side = c.w === 'l' || c.w === 'r', w = side ? D : fw, h = side ? ch : D * .62;
-      c.el.style.width = w + 'px'; c.el.style.height = h + 'px'; c.el.style.marginLeft = -w / 2 + 'px'; c.el.style.marginTop = -h / 2 + 'px';
-      c.len = side ? D : D * .62;
-    });
-  }
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let t = 0, v = 0, last = 0, mx = 0, my = 0, ax = 0, ay = 0, seen = true, lastY = scrollY, boost = 0;
-  function draw() {
-    const gap = L / ROWS;
-    cards.forEach(c => {
-      // z runs from -L (far) to +P*.35 (just past the viewer), then wraps around
-      let z = ((c.k * gap + t) % L + L) % L - L + P * .35;
-      const far = (z + L) / (L * .55), near = (P * .35 - z) / (P * .5);
-      const op = Math.max(0, Math.min(1, far, near));
-      let tr;
-      if (c.w === 'l') tr = `translate3d(${-W2}px,${c.o * H2 * .95}px,${z}px) rotateY(90deg)`;
-      else if (c.w === 'r') tr = `translate3d(${W2}px,${c.o * H2 * .95}px,${z}px) rotateY(-90deg)`;
-      else if (c.w === 'b') tr = `translate3d(${c.o * W2 * .95}px,${H2}px,${z}px) rotateX(90deg)`;
-      else tr = `translate3d(${c.o * W2 * .95}px,${-H2}px,${z}px) rotateX(-90deg)`;
-      c.el.style.transform = tr; c.el.style.opacity = op.toFixed(3);
-    });
-    world.style.transform = `rotateY(${(ax * 4).toFixed(2)}deg) rotateX(${(-ay * 3).toFixed(2)}deg)`;
-  }
-  function frame(now) {
-    const dt = Math.min(50, now - (last || now)); last = now;
-    const dy = scrollY - lastY; lastY = scrollY;
-    boost = boost * .9 + Math.abs(dy) * .9;
-    v = .09 + Math.min(2.2, boost * .02);          // px per ms
-    t += v * dt;
-    ax += (mx - ax) * .05; ay += (my - ay) * .05;
-    draw();
-    raf = seen ? requestAnimationFrame(frame) : 0;
-  }
-  let raf = 0;
-  size(); t = L * .37; draw();
-  new ResizeObserver(() => { size(); draw(); }).observe(tn);
-  if (still) return;
-  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width * 2 - 1; my = (e.clientY - r.top) / r.height * 2 - 1; });
-  hero.addEventListener('pointerleave', () => { mx = my = 0; });
-  new IntersectionObserver(e => { seen = e[0].isIntersecting; if (seen && !raf) { last = 0; raf = requestAnimationFrame(frame); } }).observe(hero);
-})();
-</script>
-<script>
-/* phones: the landscape hero would be a thin strip, so rebuild it as a full-height portrait grid –
-   4 cells across (same 322 x 289.8 leaf cells), the three lines stacked and sized to the width */
-(() => {
-  const mq = matchMedia('(max-width:700px)'), hero = document.getElementById('hero'), svg = hero.querySelector('svg');
-  const grid = svg.querySelector('.hero-grid'), texts = svg.querySelectorAll('.hero-type text'), fade = svg.querySelector('#fade');
-  const orig = { vb: svg.getAttribute('viewBox'), grid: grid.innerHTML, t: [...texts].map(t => ['x', 'y', 'font-size', 'letter-spacing', 'text-anchor'].map(a => t.getAttribute(a))), f: [fade.getAttribute('y1'), fade.getAttribute('y2')] };
-  const CW = 322, CH = 289.8, R = 137;
-  // the grid from the design: 10 × 6 cells, each a box outline + a shape whose rounded corners (radius = half the
-  // cell height) follow this pattern – row (repeats every 6), then even / odd column; corners TL TR BR BL, R = round.
-  const PAT = window.HERO_PAT = [['.R..', '..R.'], ['..R.', 'R.RR'], ['.R.R', '..R.'], ['..R.', 'RRRR'], ['.R..', '..R.'], ['..R.', 'RRRR']];
-  const f1 = v => +v.toFixed(1);
-  const shape = (x, y, w, h, m) => {
-    const r = h / 2, c = i => m[i] === 'R';
-    let d = `M${f1(x + (c(0) ? r : 0))},${f1(y)} H${f1(x + w - (c(1) ? r : 0))}`;
-    if (c(1)) d += ` A${f1(r)},${f1(r)} 0 0 1 ${f1(x + w)},${f1(y + r)}`;
-    d += ` V${f1(y + h - (c(2) ? r : 0))}`;
-    if (c(2)) d += ` A${f1(r)},${f1(r)} 0 0 1 ${f1(x + w - r)},${f1(y + h)}`;
-    d += ` H${f1(x + (c(3) ? r : 0))}`;
-    if (c(3)) d += ` A${f1(r)},${f1(r)} 0 0 1 ${f1(x)},${f1(y + h - r)}`;
-    d += ` V${f1(y + (c(0) ? r : 0))}`;
-    if (c(0)) d += ` A${f1(r)},${f1(r)} 0 0 1 ${f1(x + r)},${f1(y)}`;
-    return d + ' Z';
+  const hero = document.getElementById('hero'), art = document.getElementById('hArt'), bg = document.getElementById('hBg');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !matchMedia('(hover: hover)').matches) return;
+  let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+  const step = () => {
+    x += (tx - x) * .06; y += (ty - y) * .06;
+    art.style.setProperty('--px', (x * 34).toFixed(1) + 'px'); art.style.setProperty('--py', (y * 24).toFixed(1) + 'px');
+    bg.style.setProperty('--bx', (x * -18).toFixed(1) + 'px'); bg.style.setProperty('--by', (y * -10).toFixed(1) + 'px');
+    raf = Math.abs(tx - x) + Math.abs(ty - y) > .001 ? requestAnimationFrame(step) : 0;
   };
-  const buildGrid = (cols, rows, w, h) => {
-    let g = '';
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-      const x = i * w, y = j * h;
-      g += `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="none" stroke="url(#gl)" stroke-width="1.6"/>` +
-        `<path d="${shape(x, y, w, h, PAT[j % 6][i % 2])}" data-g="${i},${j},${f1(x)},${f1(y)},${f1(w)},${f1(h)}" fill="none" stroke="url(#gs)" stroke-width="2.4"/>`;
-    }
-    return g;
-  };
-  const DESK = buildGrid(10, 6, 2576 / 10, 1449 / 6);
-  let mode = '';
-  // all lines one size: the widest one fills k of the width; lines stacked around cy
-  // maxH: the block (all lines) never gets taller than this, so it always fits the visible hero
-  // pw: line pitch as a fraction of the widest line's width (so the spacing keeps the design's proportion)
-  // two big headline lines + two smaller sub lines, measured from the design (2000×1125 mock):
-  // widest big line = 1425px, widest sub line = 1253px, baselines at 420 / 585 / 765 / 870, block centre at 587
-  const BASE = [420, 585, 765, 870], MID = 585, BIGW = 1425, SUBW = 1253, BLOCK = 570;
-  function fit(W, cy, k, maxH = 1e9) {
-    texts.forEach(t => { t.setAttribute('x', W / 2); t.setAttribute('font-size', 100); t.setAttribute('letter-spacing', -2); });
-    let mb = 0, ms = 0;
-    texts.forEach(t => { try { const w = t.getBBox().width; if (t.classList.contains('sub')) ms = Math.max(ms, w); else mb = Math.max(mb, w); } catch (_) {} });
-    let u = k * W / BIGW;                                // viewBox units per design px
-    u = Math.min(u, maxH / BLOCK);                       // never taller than the visible hero
-    const Sb = mb ? 100 * BIGW * u / mb : 200, Ss = ms ? 100 * SUBW * u / ms : 120;
-    texts.forEach((t, i) => {
-      const S = t.classList.contains('sub') ? Ss : Sb;
-      t.setAttribute('font-size', S.toFixed(1)); t.setAttribute('letter-spacing', (-S * .02).toFixed(1));
-      t.setAttribute('y', (cy + (BASE[i] - MID) * u).toFixed(1));
-    });
-  }
-  function layout() {
-    const want = mq.matches ? 'm' : 'd';
-    if (want === 'd') {
-      if (mode !== 'd') { mode = 'd'; svg.setAttribute('viewBox', orig.vb); grid.innerHTML = DESK; }
-      // the hero keeps the 16:9 box, so on wide/short screens its bottom is below the fold –
-      // fit the text into the part of the box that is on screen in the first view
-      const r = hero.getBoundingClientRect(), vis = Math.min(1449, 1449 * innerHeight / Math.max(r.height, 1));
-      // measured from the design (2000×1125 mock): widest line = 83.5% of the width, pitch = 10.2% of it, block centre at 51.1% height
-      fit(2576, vis * .44, .5, vis * .46);
-      placeCta(); hero.style.setProperty('--hero-vis', (vis / 1449 * 100).toFixed(2) + '%');
-      return;
-    }
-    mode = 'm';
-    const r = hero.getBoundingClientRect(), W = 4 * CW;
-    const MCH = CW * (1449 / 6) / (2576 / 10);          // same cell proportion as the desktop grid
-    const rows = Math.max(6, Math.ceil(W * r.height / Math.max(r.width, 1) / MCH));
-    const H = rows * MCH;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    grid.innerHTML = buildGrid(4, rows, CW, MCH);
-    fit(W, H * .42, .84);
-    placeCta();
-  }
-  // the button sits a little under the last line, wherever the fit put it
-  function placeCta() {
-    try { const hb = hero.getBoundingClientRect(), lb = texts[texts.length - 1].getBoundingClientRect();
-      hero.style.setProperty('--cta-y', (lb.bottom - hb.top + Math.max(22, hb.width * .018)) + 'px'); } catch (_) {}
-  }
-  // a light blur of the grid right behind the words: the sharp grid is masked out around the text block and a
-  // softly blurred copy shows there instead, with feathered edges (the rest of the grid stays sharp)
-  const NS = 'http://www.w3.org/2000/svg', defs = svg.querySelector('defs');
-  const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent && parent.appendChild(e); return e; };
-  mk('filter', { id: 'gsoft', x: '-5%', y: '-5%', width: '110%', height: '110%' }, defs).appendChild(mk('feGaussianBlur', { stdDeviation: 3.5 }));
-  const feather = mk('filter', { id: 'gfeather', x: '-50%', y: '-50%', width: '200%', height: '200%' }, defs); feather.appendChild(mk('feGaussianBlur', { stdDeviation: 60 }));
-  const mOut = mk('mask', { id: 'gmOut', maskUnits: 'userSpaceOnUse', x: -500, y: -500, width: 9000, height: 9000 }, defs);
-  mk('rect', { x: -500, y: -500, width: 9000, height: 9000, fill: '#fff' }, mOut);
-  const holeOut = mk('rect', { fill: '#000', filter: 'url(#gfeather)' }, mOut);
-  const mIn = mk('mask', { id: 'gmIn', maskUnits: 'userSpaceOnUse', x: -500, y: -500, width: 9000, height: 9000 }, defs);
-  const holeIn = mk('rect', { fill: '#fff', filter: 'url(#gfeather)' }, mIn);
-  grid.id = 'heroGrid';
-  const wrap = mk('g', { mask: 'url(#gmOut)' }); grid.parentNode.insertBefore(wrap, grid); wrap.appendChild(grid);
-  const soft = mk('use', { href: '#heroGrid', filter: 'url(#gsoft)', mask: 'url(#gmIn)', opacity: '.6' }); wrap.after(soft);
-  function soften() {
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    texts.forEach(t => { try { const b = t.getBBox(); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height); } catch (_) {} });
-    if (x1 < x0) return;
-    const pad = 40, a = { x: x0 - pad, y: y0 - pad, width: x1 - x0 + 2 * pad, height: y1 - y0 + 2 * pad, rx: 120 };
-    for (const k in a) { holeOut.setAttribute(k, a[k]); holeIn.setAttribute(k, a[k]); }
-    window.HERO_TEXT_BOX = a;
-  }
-  // the headline under the cursor: letters glow pink-violet and smear a little in the direction the mouse travels.
-  // Two copies of the words (a glow and a motion-blurred one) are shown only inside a soft circle around the pointer.
-  if (matchMedia('(hover: hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const glow = mk('filter', { id: 'hGlow', x: '-20%', y: '-40%', width: '140%', height: '180%' }, defs);
-    mk('feGaussianBlur', { in: 'SourceAlpha', stdDeviation: 11, result: 'b' }, glow);
-    mk('feFlood', { 'flood-color': '#FF5CF2', 'flood-opacity': 1, result: 'c' }, glow);
-    mk('feComposite', { in: 'c', in2: 'b', operator: 'in', result: 'g' }, glow);
-    const gm = mk('feMerge', {}, glow); ['g', 'g', 'g', 'SourceGraphic'].forEach(n => mk('feMergeNode', { in: n }, gm));
-    const smear = mk('filter', { id: 'hSmear', x: '-30%', y: '-10%', width: '160%', height: '120%' }, defs);
-    const sb = mk('feGaussianBlur', { stdDeviation: '0 0' }, smear);
-    const rg = mk('radialGradient', { id: 'hSpotG' }, defs);
-    mk('stop', { offset: '0', 'stop-color': '#fff' }, rg); mk('stop', { offset: '.55', 'stop-color': '#fff', 'stop-opacity': .7 }, rg); mk('stop', { offset: '1', 'stop-color': '#fff', 'stop-opacity': 0 }, rg);
-    const mask = mk('mask', { id: 'hSpot', maskUnits: 'userSpaceOnUse', x: -2000, y: -2000, width: 9000, height: 9000 }, defs);
-    const spot = mk('circle', { r: 0, fill: 'url(#hSpotG)' }, mask);
-    const fxg = mk('g', { mask: 'url(#hSpot)', 'pointer-events': 'none' }, svg);
-    const smearUse = mk('use', { href: '#heroType', filter: 'url(#hSmear)', opacity: .8 }, fxg);
-    mk('use', { href: '#heroType', filter: 'url(#hGlow)' }, fxg);
-    let tx = 0, ty = 0, x = 0, y = 0, vx = 0, on = 0, aim = 0, raf = 0, last = 0;
-    const toSvg = e => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); };
-    hero.addEventListener('pointermove', e => { const p = toSvg(e); tx = p.x; ty = p.y; aim = 1; if (!raf) raf = requestAnimationFrame(step); });
-    hero.addEventListener('pointerleave', () => { aim = 0; if (!raf) raf = requestAnimationFrame(step); });
-    function step(now) {
-      const nx = x + (tx - x) * .22, ny = y + (ty - y) * .22;
-      vx = vx * .8 + (nx - x) * .2; x = nx; y = ny;
-      on += (aim - on) * .1;
-      const R = (mode === 'm' ? 300 : 520) * on;
-      spot.setAttribute('cx', x.toFixed(1)); spot.setAttribute('cy', y.toFixed(1)); spot.setAttribute('r', R.toFixed(1));
-      const s = Math.min(46, Math.abs(vx) * 1.6);
-      sb.setAttribute('stdDeviation', `${s.toFixed(1)} 0`);
-      smearUse.setAttribute('transform', `translate(${(-vx * 2.2).toFixed(1)},0)`);
-      raf = (on > .01 || aim) ? requestAnimationFrame(step) : 0;
-    }
-  }
-  const relayout = () => { layout(); soften(); };
-  relayout();
-  // like the testimonials: every 2 seconds each shape morphs into the shape of the next cell in the pattern.
-  // Every corner is always drawn as an arc (radius 0 = square corner), so the radii can glide from one shape to the next.
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const arcPath = (x, y, w, h, r) => `M${f1(x + r[0])},${f1(y)} H${f1(x + w - r[1])} A${f1(r[1])},${f1(r[1])} 0 0 1 ${f1(x + w)},${f1(y + r[1])}` +
-      ` V${f1(y + h - r[2])} A${f1(r[2])},${f1(r[2])} 0 0 1 ${f1(x + w - r[2])},${f1(y + h)} H${f1(x + r[3])} A${f1(r[3])},${f1(r[3])} 0 0 1 ${f1(x)},${f1(y + h - r[3])}` +
-      ` V${f1(y + r[0])} A${f1(r[0])},${f1(r[0])} 0 0 1 ${f1(x + r[0])},${f1(y)} Z`;
-    const radii = (m, h) => [...m].map(c => c === 'R' ? h / 2 : 0);
-    let shift = 0, seen = true, cells = [];
-    new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(hero);
-    const collect = () => {                                     // the grid is rebuilt on resize / phone layout: re-read it
-      const ps = [...grid.querySelectorAll('path[data-g]')];
-      if (cells.length && cells[0].el === ps[0]) return;
-      shift = 0;
-      cells = ps.map(el => { const [i, j, x, y, w, h] = el.dataset.g.split(',').map(Number); return { el, i, j, x, y, w, h, r: radii(PAT[j % 6][i % 2], h) }; });
-    };
-    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-    setInterval(() => {
-      if (!seen || document.hidden) return;
-      collect(); shift++;
-      const from = cells.map(c => c.r.slice()), to = cells.map(c => radii(PAT[(c.j + shift) % 6][(c.i + shift) % 2], c.h));
-      const t0 = performance.now(), dur = 900;
-      const step = now => {
-        const k = ease(Math.min(1, (now - t0) / dur));
-        cells.forEach((c, n) => { c.r = from[n].map((v, q) => v + (to[n][q] - v) * k); c.el.setAttribute('d', arcPath(c.x, c.y, c.w, c.h, c.r)); });
-        if (k < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }, 2000);
-  }  document.fonts && document.fonts.ready.then(() => { mode = ''; relayout(); });
-  mq.addEventListener('change', relayout);
-  addEventListener('resize', () => { if (mq.matches) { mode = ''; } relayout(); });
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width - .5; ty = (e.clientY - r.top) / r.height - .5; if (!raf) raf = requestAnimationFrame(step); });
+  hero.addEventListener('pointerleave', () => { tx = ty = 0; if (!raf) raf = requestAnimationFrame(step); });
 })();
 </script>
 <div class="ghost-layer" id="ghostLayer" aria-hidden="true"></div>
@@ -987,7 +725,7 @@ if (window.GhostCursor && matchMedia('(hover: hover)').matches) GhostCursor(docu
   size();
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { set(1); addEventListener('resize', size); return; }
   let queued = false;
-  const render = () => { queued = false; set(clamp((innerHeight * .5 - sec.getBoundingClientRect().top) / innerHeight / IN)); };
+  const render = () => { queued = false; set(clamp((innerHeight * .1 - sec.getBoundingClientRect().top) / innerHeight / IN)); };
   const tick = () => { if (!queued) { queued = true; requestAnimationFrame(render); } };
   render();
   addEventListener('scroll', tick, { passive: true });
