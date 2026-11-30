@@ -295,8 +295,8 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
 .br-bg{position:absolute;inset:-2%;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
 .br-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
 .br-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* the bottom melts into the colour the About section starts with, so there is no hard line between them */
-.br::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(42,21,80,0),#2A1550)}
+/* the bottom melts into the bright purple the About section starts with, so there is no hard line between them */
+.br::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(18,2,44,0),#3E0889 55%,#9221F4)}
 .br-box{position:absolute;left:50%;top:max(0px,calc((100svh - 1080 * var(--u)) / 2));bottom:0;width:calc(1920 * var(--u));transform:translateX(-50%)}
 .br-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none;z-index:0}
 .bwall{position:absolute;left:0;right:0;top:calc(290 * var(--u));bottom:0;z-index:1;
@@ -519,53 +519,51 @@ body.menu-open .menu-dim{opacity:1;pointer-events:auto}
   .proc-bar{display:none}
 }
 
-/* ---------- ABOUT ME: giant ABOUT (hero type), cartoon avatar standing in front of it, text inside one big hero leaf ---------- */
-.about{position:relative;isolation:isolate;overflow:hidden;color:#fff;font-family:'Lia Element',sans-serif;font-weight:600;
-  padding:clamp(50px,6vw,110px) 0 clamp(110px,12vw,220px);
-  background:radial-gradient(50% 35% at 25% 55%,rgba(142,76,242,.30),transparent 72%),
-             radial-gradient(45% 30% at 80% 70%,rgba(196,91,245,.16),transparent 72%),
-             linear-gradient(180deg,#2A1550 0%,#21123F 45%,#160D2A 100%)}
-.about .waves{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.about .waves>div{position:sticky;top:0;height:100vh}
+/* ---------- ABOUT – 1:1 from the InDesign page (1920 × 1080): the live net rising from the bottom, faint "BEHIND THE VISION",
+   pink "אודותי", the avatar in the 567 × 591 frame at the left and the text in a 789 × 481 glass panel (r 88, square top-right) ---------- */
+.about{--u:min(calc(100vw / 1920),calc(100svh / 1080));position:relative;isolation:isolate;overflow:hidden;color:#fff;font-family:'Lia Element',sans-serif;font-weight:600;
+  min-height:max(100svh,calc(1080 * var(--u)));background:#1D025F}
+.ab-bg{position:absolute;inset:-2%;z-index:-1;background:#1D025F url(assets/hero/hero-mesh.jpg) center bottom/cover no-repeat;transform:scaleY(-1)}
+.ab-bg.live{background:linear-gradient(180deg,#12022C 0%,#1A033E 22%,#2A0563 40%,#3E0889 56%,#5A0FBC 72%,#7A18DE 86%,#9221F4 100%)}
+.ab-bg canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* the bottom melts into the process section's colour instead of ending in a line */
-.about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(140px,22vh,260px);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(22,13,42,0),#160D2A)}
-/* the giant word fills the width exactly (SVG textLength) */
-.about-big{display:block;width:100%;height:auto;position:relative;z-index:0}
-.about-stage{position:relative;z-index:1;width:min(1680px,94vw);margin:calc(-15vw) auto 0;display:grid;
-  grid-template-columns:minmax(0,1.28fr) minmax(0,.72fr);align-items:end;gap:clamp(16px,2.4vw,48px)}
-/* cartoon avatar, cut out, rising in front of the word */
-.about-avatar{margin:0 0 clamp(20px,4vw,70px);position:relative;justify-self:center;width:min(100%,600px)}
-.about-avatar img{display:block;width:100%;height:auto;filter:drop-shadow(0 40px 60px rgba(20,6,50,.55));
-  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
-.about-avatar .ava-talk{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;transform:scale(1.16);transform-origin:50% 100%;transition:opacity .5s;filter:drop-shadow(0 40px 60px rgba(20,6,50,.55));
-  -webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
+.about::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(120px,18vh,220px);z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(22,13,42,0),#160D2A)}
+.ab-box{position:relative;z-index:1;width:calc(1920 * var(--u));min-height:calc(1080 * var(--u));margin:0 auto}
+.ab-box>svg{position:absolute;left:0;top:0;width:100%;height:calc(1080 * var(--u));overflow:visible;pointer-events:none}
+/* cartoon avatar standing in the design's figure frame */
+.about-avatar{position:absolute;left:calc(136.5 * var(--u));top:calc(390.5 * var(--u));width:calc(567 * var(--u));height:calc(591 * var(--u));margin:0}
+.about-avatar img,.about-avatar .ava-talk{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 40px 60px rgba(20,6,50,.55));
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,#000 80%,transparent 100%)}
+.about-avatar .ava-talk{opacity:0;transform:scale(1.16);transform-origin:50% 100%;transition:opacity .5s}
 .about-avatar.talking .ava-talk{opacity:1}
 .about-avatar.talking img{opacity:0;transition:opacity .5s}
 .about-avatar::before{content:"";position:absolute;left:8%;right:8%;bottom:4%;top:18%;z-index:-1;border-radius:50%;
   background:radial-gradient(closest-side,rgba(196,107,255,.55),rgba(255,0,255,.12) 60%,transparent)}
-/* one big leaf (same shape as the hero tiles: rounded top-right and bottom-left) with a gradient outline */
-.leaf{--r:clamp(90px,11vw,210px);position:relative;border-radius:0 var(--r) 0 var(--r);padding:clamp(34px,4.4vw,84px) clamp(30px,4.4vw,84px);
-  background:linear-gradient(150deg,rgba(255,255,255,.12),rgba(255,255,255,.03) 55%,rgba(255,0,255,.06));
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);margin-bottom:clamp(20px,4vw,70px)}
-.leaf::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:2.5px;pointer-events:none;
-  background:linear-gradient(120deg,#3A46EC,#8E4CF2 50%,#FF00FF);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
-.leaf .about-lead{margin:0;font-size:clamp(30px,3.1vw,62px);line-height:1;letter-spacing:-.01em;font-weight:600}
-.leaf .about-lead .hl{color:#E9D2FF;-webkit-text-fill-color:#E9D2FF}
-.leaf .about-text{margin:clamp(16px,1.6vw,28px) 0 0;font-size:clamp(17px,1.32vw,25px);line-height:1.5;color:#fff}
-.leaf .about-text + .about-text{margin-top:.75em}
-.leaf .about-end{font-size:clamp(21px,1.85vw,34px);line-height:1.25;color:#E9D2FF;-webkit-text-fill-color:#E9D2FF}
-.leaf .about-text .one-line{white-space:nowrap}
-.leaf .about-text .mbr{display:none}
-@media (max-width:900px){.leaf .about-text .one-line{white-space:normal}.leaf .about-text .mbr{display:inline}}
+/* the text panel: glass, thin lilac line, corners as in the design (top-right square) */
+.leaf{position:absolute;left:calc(970.5 * var(--u));top:calc(432.5 * var(--u));width:calc(788.8 * var(--u));min-height:calc(481 * var(--u));box-sizing:border-box;
+  padding:calc(38 * var(--u)) calc(58 * var(--u)) calc(32 * var(--u));border-radius:calc(88 * var(--u)) 0 calc(88 * var(--u)) calc(88 * var(--u));
+  background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(245,145,243,.07));
+  box-shadow:inset 0 0 0 max(1px,calc(1.3 * var(--u))) rgba(245,189,255,.85);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.leaf .about-lead{margin:0;font-size:calc(44 * var(--u));line-height:1.08;letter-spacing:-.01em;font-weight:600}
+.leaf .about-lead .hl{color:#EDC5DF;-webkit-text-fill-color:#EDC5DF}
+.leaf .about-text{margin:calc(14 * var(--u)) 0 0;font-size:calc(20.5 * var(--u));line-height:1.47;color:#fff}
+.leaf .about-text + .about-text{margin-top:.6em}
+.leaf .about-end{font-size:calc(28 * var(--u));line-height:1.25;color:#EDC5DF;-webkit-text-fill-color:#EDC5DF}
 .about .w{opacity:.2;transition:opacity .5s ease}
 .about .w.lit{opacity:1}
-.about-cta{display:inline-flex;align-items:center;gap:12px;margin-top:clamp(24px,2.6vw,44px);padding:16px 34px;border-radius:999px;background:#fff;color:#2A1460;
-  text-decoration:none;font-size:clamp(16px,1.2vw,20px);transition:background .25s,color .25s}
-.about-cta:hover{background:#FF00FF;color:#fff}
-@media (max-width:860px){.about-stage{grid-template-columns:1fr;margin-top:-12vw;gap:0}
-  /* phone: the avatar rises in front of the word (as on desktop) and the text leaf sits under her */
-  .about-avatar{width:64%;order:-1;margin:0 auto -8vw;z-index:2}.leaf{text-align:center}}
+.about-cta{display:inline-flex;align-items:center;gap:12px;margin-top:calc(20 * var(--u));height:max(44px,calc(60 * var(--u)));padding:0 max(22px,calc(36 * var(--u)));border-radius:999px;background:#fff;color:#8E359E;
+  text-decoration:none;font:500 max(15px,calc(24 * var(--u)))/1 "Ping HL",var(--body);letter-spacing:-.03em;transition:background .25s,color .25s}
+.about-cta:hover{background:#F591F3;color:#fff}
+/* phones: the words, then the avatar, then the panel */
+@media (max-width:760px){
+  .about{--u:calc(100vw / 1000);min-height:0;padding-bottom:70px}
+  .ab-box{width:100%;min-height:0;padding-top:calc(330 * var(--u))}
+  .ab-box>svg{width:calc(1920 * var(--u));left:calc(50% - 960 * var(--u))}
+  #abEn{transform:translateX(470px);font-size:150px}#abHe{transform:translateX(-400px)}
+  .about-avatar{position:relative;left:auto;top:auto;width:62%;height:auto;aspect-ratio:567/591;margin:0 auto -8vw;z-index:2}
+  .leaf{position:relative;left:auto;top:auto;width:auto;min-height:0;margin:0 20px;padding:30px 24px 28px;border-radius:44px 0 44px 44px}
+  .leaf .about-lead{font-size:28px}.leaf .about-text{font-size:17px}.leaf .about-end{font-size:21px}
+}
 .to-page{margin:clamp(30px,4vw,60px) 0 0;text-align:center;position:relative;z-index:3}
 .to-btn{display:inline-flex;align-items:center;gap:14px;padding:16px 30px;border-radius:999px;background:#fff;color:#2A1460;text-decoration:none;font-family:'Lia Element',sans-serif;font-weight:600;font-size:clamp(16px,1.2vw,20px);transition:transform .3s,background .3s,color .3s}
 .to-btn:hover{transform:translateY(-2px);background:#FF00FF;color:#fff}
@@ -1022,26 +1020,21 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
 </script>
 
 <section class="about" id="about" aria-labelledby="aboutTitle">
-  <div class="waves" aria-hidden="true"><div id="aboutWaves"></div></div>
-  <!-- giant ABOUT in the hero's type: Lia Element, white fade like "a mark", stretched to the full width -->
-  <svg class="about-big" viewBox="0 0 2576 640" aria-hidden="true">
-    <defs><linearGradient id="aboutBigFade" x1="0" y1="120" x2="0" y2="600" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity=".25"/></linearGradient></defs>
-    <g class="about-type" font-family="Lia Element, sans-serif" font-weight="600">
-      <text x="1288" y="590" text-anchor="middle" font-size="760" textLength="2440" lengthAdjust="spacingAndGlyphs" fill="url(#aboutBigFade)">ABOUT</text>
-    </g>
-  </svg>
-  <div class="about-stage" dir="rtl">
+  <div class="ab-bg" id="abBg" aria-hidden="true"></div>
+  <div class="ab-box" dir="rtl">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true" font-family="Lia Element, sans-serif" font-weight="600">
+      <text id="abEn" x="50" y="290.8" font-size="210.45" letter-spacing="-10.5" fill="#EDC5DF" fill-opacity=".09" direction="ltr">BEHIND THE VISION</text>
+      <text id="abHe" x="1759.8" y="398.8" font-size="270.08" letter-spacing="-13.5" direction="rtl" text-anchor="start" fill="#EDC5DF">אודותי</text>
+    </svg>
+    <figure class="about-avatar"><img src="assets/avatar-toon.png" alt="הילה – אווטר מאויר">
+      <video class="ava-talk" muted loop playsinline preload="none" aria-hidden="true" hidden></video></figure>
     <div class="leaf">
-      <h2 class="about-lead" id="aboutTitle">אני הילה, ואני מעצבת וממתגת עסקים <span class="hl">מהלוגו ועד האתר.</span></h2>
+      <h2 class="about-lead" id="aboutTitle">אני הילה, ואני מעצבת<br>וממתגת עסקים <span class="hl">מהלוגו ועד האתר.</span></h2>
       <p class="about-text">אני אוהבת להיכנס לעומק של כל עסק, לזהות את מה שמייחד אותו ולתרגם את זה לשפה חזותית מדויקת ומלאת אופי.</p>
       <p class="about-text">בשילוב של חשיבה יצירתית, אסטרטגיה וכלים חדשניים, אני יוצרת מיתוג ואתרים שלא רק נראים אחרת — אלא מספרים את הסיפור הנכון, יוצרים חיבור ומשאירים רושם.</p>
       <p class="about-text about-end">כי לכל עסק יש משהו ששווה לראות.</p>
       <a class="about-cta" href="#contact">בואו נדבר <svg width="22" height="12" viewBox="0 0 53 12" fill="none" stroke="currentColor" stroke-width="3"><path d="M53 6H1M7 1 1 6l6 5"/></svg></a>
-    </div>
-    <figure class="about-avatar"><img src="assets/avatar-toon.png" alt="הילה – אווטר מאויר">
-      <video class="ava-talk" muted loop playsinline preload="none" aria-hidden="true" hidden></video></figure>
-    <script>
+    </div>    <script>
     /* the avatar "tells" the text: a looping clip of her talking with her hands (transparent VP9 webm).
        Browsers that can't show a transparent webm (Safari) keep the still image. It plays only while the section is on screen. */
     (() => {
@@ -1056,13 +1049,17 @@ if (window.GradientWaves) window.worksWaves = GradientWaves(document.getElementB
   </div>
 </section>
 <script>
-/* About: the WORKS waves carry on behind it, and the text lights up word by word as it scrolls through */
+/* About: the live net behind it, and the text lights up word by word as it scrolls through */
 (() => {
   const sec = document.getElementById('about');
-  if (window.GradientWaves) window.aboutWaves = GradientWaves(document.getElementById('aboutWaves'), {
-    horizonColor: '#5227FF', waveColor: '#C98BFF', crestColor: '#FFFFFF',
-    speed: 0.4, amplitude: 2.5, relief: 1, lightAngle: 120, brightness: 1, opacity: .9, grain: .2, intro: false
-  });
+  // the hero's live net, rising from the bottom (like Projects and Branding)
+  if (window.HiMesh) {
+    const draw = window.HiMesh(document.getElementById('abBg')), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false, mx = 0, my = 0, tx = 0, ty = 0;
+    const loop = now => { mx += (tx - mx) * .05; my += (ty - my) * .05; draw(still ? 0 : now, mx, my); if (seen && !still) requestAnimationFrame(loop); };
+    sec.addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = -(e.clientY / innerHeight - .5); });
+    new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen && !was) requestAnimationFrame(loop); }).observe(sec);
+  }
   const words = [];
   const split = node => [...node.childNodes].forEach(n => {
     if (n.nodeType === 3) {
